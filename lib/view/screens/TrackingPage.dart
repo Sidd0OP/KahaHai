@@ -37,7 +37,7 @@ class _TrackingPageState extends State<TrackingPage> {
   }
 
   Future<void> loadTrainInfo() async {
-    JourneyDataModel data = await _repo.getJourneyData(12001, "2026-05-12");
+    JourneyDataModel data = await _repo.getJourneyData(12001, "2026-05-17");
 
     setState(() {
       train = data.train;

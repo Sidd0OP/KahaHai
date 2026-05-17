@@ -24,12 +24,14 @@ class MarkerController {
     allTrainPositionData = await _repo.getAllTrainPositions();
 
     for (int i = 0; i < allTrainPositionData.length; i++) {
+
       var model = allTrainPositionData[i];
+      var trainMarker = TrainMarker(angle: model.angle , imageUrl: 'assets/png/train_marker.png',);
 
       allMarkers.add(
         Marker(
           point: LatLng(model.currentLat, model.currentLng),
-          child: TrainMarker(),
+          child: trainMarker,
         ),
       );
 
@@ -37,7 +39,7 @@ class MarkerController {
         zoom_5.add(
           Marker(
             point: LatLng(model.currentLat, model.currentLng),
-            child: TrainMarker(),
+            child: trainMarker,
           ),
         );
         continue;
@@ -47,7 +49,7 @@ class MarkerController {
         zoom_10.add(
           Marker(
             point: LatLng(model.currentLat, model.currentLng),
-            child: TrainMarker(),
+            child: trainMarker,
           ),
         );
         continue;
@@ -58,7 +60,7 @@ class MarkerController {
         zoom_15.add(
           Marker(
             point: LatLng(model.currentLat, model.currentLng),
-            child: TrainMarker(),
+            child: trainMarker,
           ),
         );
         continue;

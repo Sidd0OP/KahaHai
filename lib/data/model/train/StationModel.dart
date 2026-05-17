@@ -57,7 +57,7 @@ class StationModel {
     int hours = (totalMinutes ~/ 60) % 24;
     int minutes = totalMinutes % 60;
 
-    String period = hours >= 12 ? "PM" : "AM";
+    String period = hours >= 12 ? "pm" : "pm";
 
     hours = hours % 12;
     if (hours == 0) {
@@ -76,7 +76,7 @@ class StationModel {
     int hours = dateTime.hour;
     int minutes = dateTime.minute;
 
-    String period = hours >= 12 ? "PM" : "AM";
+    String period = hours >= 12 ? "pm" : "pm";
 
     hours = hours % 12;
     if (hours == 0) {

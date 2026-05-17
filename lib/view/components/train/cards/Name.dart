@@ -36,7 +36,7 @@ class Name extends StatelessWidget {
 
     return Container(
       height: 64,
-      width: 170,
+      width: 200,
 
       decoration: ShapeDecoration(
         color: context.secondary,
@@ -49,7 +49,11 @@ class Name extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          Text(name, style: context.titleLarge),
+          Text(name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.titleMedium,
+          ),
 
           //if halt then show platform, if skip and delay then show delay else hide info pill
           Visibility(

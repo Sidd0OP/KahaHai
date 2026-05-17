@@ -25,7 +25,7 @@ class Timing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 170,
+      width: 200,
       height: 120,
 
       padding: EdgeInsets.fromLTRB(12, 2, 8, 2),

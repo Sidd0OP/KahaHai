@@ -5,6 +5,7 @@ import 'package:app/data/model/train/TrainModel.dart';
 import 'package:app/data/respository/TrainRepo.dart';
 import 'package:app/view/AppTheme.dart';
 import 'package:app/view/components/train/map/MarkerController.dart';
+import 'package:app/view/components/train/map/TrainMarker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -25,6 +26,14 @@ class _MapDisplayState extends State<MapDisplay> {
 
   List<Marker> markers = [];
   List<Marker> sourceDestinationMarkers = [];
+
+  late Marker liveTrainMarker = Marker(
+    point: LatLng(widget.train.currentLat!, widget.train.currentLng!),
+    child: TrainMarker(angle: 1.0 , imageUrl: 'assets/png/live_train_marker_v2.png')
+  );
+
+
+
 
   double cameraZoom = 5.0;
   int zoomState = 0;
@@ -117,8 +126,14 @@ class _MapDisplayState extends State<MapDisplay> {
               'https://api.maptiler.com/maps/outdoor-v4/{z}/{x}/{y}@2x.png?key=9X1VrMpeoWjXrgOaaChQ',
           userAgentPackageName: 'com.kahahai.app',
         ),
+        //all train marker
         MarkerLayer(markers: markers),
+        //source destination marker
         MarkerLayer(markers: sourceDestinationMarkers),
+
+        //live train marker
+        MarkerLayer(markers: [liveTrainMarker])
+
       ],
     );
   }
