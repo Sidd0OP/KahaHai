@@ -4,7 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:smooth_corner/smooth_corner.dart';
 
 class Search extends StatefulWidget {
-  const Search({super.key});
+
+
+
+  final void Function(String trainData, DateTime date) onSearchSubmit;
+
+  const Search({super.key , required this.onSearchSubmit});
 
   @override
   State<Search> createState() => _SearchState();
@@ -12,8 +17,14 @@ class Search extends StatefulWidget {
 
 class _SearchState extends State<Search>
 {
+  static const monthNamesShort = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ];
 
-  DateTime? selectedDate = DateTime.now();
+  DateTime selectedDate = DateTime.now();
+  String date = "Today";
+
   bool dateSelected =  false;
 
   Future<void> _selectDate() async {
@@ -47,7 +58,15 @@ class _SearchState extends State<Search>
     );
 
     setState(() {
-      if(pickedDate != null)selectedDate = pickedDate;
+      if(pickedDate != null)
+      {
+        selectedDate = pickedDate;
+
+        String day = selectedDate.day.toString().padLeft(2, '0');
+        String month = selectedDate.month.toString().padLeft(2, '0');
+
+        date = "$day/$month/${selectedDate.year}";
+      }
     });
   }
 
@@ -76,17 +95,21 @@ class _SearchState extends State<Search>
         children: [
           Expanded(
             child: TextField(
+
+              cursorColor: context.tertiary,
+
               decoration: InputDecoration(
                 isDense: true,
                 hintText: "Enter Train Name/No",
-                hintStyle: context.labelMedium?.copyWith(
-                  color: context.onSurface.withValues(alpha: 0.5),
+                hintStyle: context.titleMedium?.copyWith(
+                  color: context.onSurface.withValues(alpha: 0.64),
                 ),
                 border: InputBorder.none,
               ),
 
-              onSubmitted: (String data) {
-                SearchSubmitNotifier(data: data).dispatch(context);
+              onSubmitted: (String trainData)
+              {
+                widget.onSearchSubmit(trainData, selectedDate);
               },
             ),
           ),
@@ -109,7 +132,7 @@ class _SearchState extends State<Search>
                   smoothness: 0.6,
                 ),
               ),
-              child: Text("Date"),
+              child: Text(date, style: context.titleMedium,),
             ),
           )
         ],

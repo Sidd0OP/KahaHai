@@ -1,3 +1,7 @@
+import 'package:app/data/model/train/JourneyModel.dart';
+import 'package:app/data/model/train/StationModel.dart';
+import 'package:app/data/model/train/TrainModel.dart';
+import 'package:app/data/respository/TrainRepo.dart';
 import 'package:app/view/AppTheme.dart';
 import 'package:app/view/components/train/cards/Floater.dart';
 import 'package:app/view/components/train/container/SearchResult.dart';
@@ -8,8 +12,51 @@ import 'package:flutter/material.dart';
 
 import '../components/train/cards/Search.dart';
 
-class SearchPage extends StatelessWidget {
+class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
+
+  @override
+  State<SearchPage> createState() => _SearchPageState();
+}
+
+class _SearchPageState extends State<SearchPage> {
+
+  final TrainRepo _repo = TrainRepo();
+  bool loading = false;
+
+
+  void onSearchSubmit(String trainData , DateTime selectedDate)
+  {
+
+    loading = true;
+    String trainNumber = trainData;
+
+    String day = selectedDate.day.toString().padLeft(2, '0');
+    String month = selectedDate.month.toString().padLeft(2, '0');
+
+    String dateString = "${selectedDate.year}-$month-$day";
+    loadJourneyInfo(trainNumber, dateString);
+
+  }
+
+  void loadJourneyInfo(String trainData , String date) async
+  {
+    loading = true;
+    print("Loading finished");
+    JourneyDataModel journey = await _repo.getJourneyData(trainData, date);
+
+    TrainModel train = journey.train;
+    List<StationModel> stations = journey.station;
+
+    goToTrackingPage(train , stations);
+  }
+
+  void goToTrackingPage(TrainModel train  , List<StationModel> stations)
+  {
+    loading = false;
+    Navigator.pushNamed(context, "/TrackingPage", arguments: [train , stations]);
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -34,14 +81,12 @@ class SearchPage extends StatelessWidget {
         left: false,
         right: false,
         minimum: EdgeInsets.fromLTRB(10, 10, 10, 0),
-        
-        child: Column(
 
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
 
           children: [
-            
             //Search Area
             Floater(
               color: context.tertiary,
@@ -52,36 +97,31 @@ class SearchPage extends StatelessWidget {
                 children: [
                   //buttons
                   TransportOption(),
-                  NotificationListener<SearchSubmitNotifier>(
-                    child: Search(),
-                    onNotification: (notification) {
-                      Navigator.pushNamed(context, "/TrackingPage");
-                      return true;
-                    },
-                  ),
+                  Search(onSearchSubmit: onSearchSubmit),
                 ],
               ),
             ),
             SizedBox(height: 16),
-            Text("Recent", style: context.headlineLarge?.copyWith(fontSize: 32,fontWeight: FontWeight.w900)),
+            Text(
+              "Recent",
+              style: context.headlineLarge?.copyWith(
+                fontSize: 40,
+                fontWeight: FontWeight(1000),
+              ),
+            ),
             SizedBox(height: 8),
 
             //Recommendations
             Column(
               mainAxisSize: MainAxisSize.min,
               spacing: 12,
-              children: [
-                SearchResult(),
-                SearchResult(),
-                SearchResult()
-              ],
-            )
-
+              children: [],
+            ),
           ],
-        )
-
-
+        ),
       ),
     );
   }
 }
+
+//SearchResult(), SearchResult(), SearchResult()

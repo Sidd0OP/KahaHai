@@ -47,12 +47,17 @@ class TrainRepo {
 
      */
 
-  Future<JourneyDataModel> getJourneyData(int trainNumber, String date) async {
+  Future<JourneyDataModel> getJourneyData(String trainNumber, String date) async {
+
+
+
     final jsonObject = await TrainService().getTrainData(
       "full",
-      "12001",
-      "2026-05-18",
+      trainNumber,
+      date,
     );
+
+    print("DEBUG" + trainNumber + " " + date);
 
     if (jsonObject["success"] != true)
     {

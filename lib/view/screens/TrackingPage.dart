@@ -19,12 +19,10 @@ class TrackingPage extends StatefulWidget {
 }
 
 class _TrackingPageState extends State<TrackingPage> {
-
   bool expandedState = false;
-  final TrainRepo _repo = TrainRepo();
 
-  TrainModel? train;
-  List<StationModel> stations = [];
+  late TrainModel train;
+  late List<StationModel> stations;
 
   //cool
   void onTapCallback() {
@@ -32,69 +30,66 @@ class _TrackingPageState extends State<TrackingPage> {
     setState(() {});
   }
 
-  void onCancelCallback() {
-    Navigator.pushNamed(context, "/SearchPage");
-  }
-
-  Future<void> loadTrainInfo() async {
-    JourneyDataModel data = await _repo.getJourneyData(12001, "2026-05-17");
-
-    setState(() {
-      train = data.train;
-      stations = data.station;
-    });
-  }
+  void onCancelCallback() => Navigator.pushNamed(context, "/SearchPage");
 
   @override
   void initState() {
     super.initState();
-    loadTrainInfo();
+  }
+
+  @override
+  void didChangeDependencies()
+  {
+    super.didChangeDependencies();
+
+    List<dynamic> trainStationData =
+    (ModalRoute.of(context)?.settings.arguments as List<dynamic>);
+
+    train = trainStationData[0] as TrainModel;
+    stations = trainStationData[1] as List<StationModel>;
+
   }
 
   @override
   Widget build(BuildContext context) {
-    if (train == null) {
-      return Text("Not loaded yet");
-    } else {
-      return Container(
-        color: context.primary,
-        child: Stack(
-          alignment: Alignment.bottomCenter,
-          children: [
-            MapDisplay(train: train!),
+    return Container(
+      color: context.primary,
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          MapDisplay(train: train),
 
-            AnimatedSlide(
-              curve: Curves.easeInOutCubic,
-              offset: expandedState ? Offset(0, 1) : Offset.zero,
-              duration: Duration(milliseconds: 880),
+          AnimatedSlide(
+            curve: Curves.easeInOutCubic,
+            offset: expandedState ? Offset(0, 1) : Offset.zero,
+            duration: Duration(milliseconds: 880),
 
-              child: TrainInfoSmall(
-                train: train!,
-                onTapCallback: onTapCallback,
-                onCancelCallback: onCancelCallback,
-              ),
+            child: TrainInfoSmall(
+              train: train,
+              onTapCallback: onTapCallback,
+              onCancelCallback: onCancelCallback,
             ),
+          ),
 
-            AnimatedSlide(
-              curve: Curves.easeInOutCubic,
-              offset: expandedState ? Offset.zero : Offset(0, 1),
-              duration: Duration(milliseconds: 640),
+          AnimatedSlide(
+            curve: Curves.easeInOutCubic,
+            offset: expandedState ? Offset.zero : Offset(0, 1),
+            duration: Duration(milliseconds: 640),
 
-              child: Stack(
-                alignment: Alignment.bottomCenter,
-                children: [
-                  Container(height: 100, color: context.primary),
-                  TrainInfoLarge(
-                    train: train!,
-                    stations: stations,
-                    onTapCallback: onTapCallback,
-                  ),
-                ],
-              ),
+            child: Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                Container(height: 100, color: context.primary),
+                TrainInfoLarge(
+                  train: train,
+                  stations: stations,
+                  onTapCallback: onTapCallback,
+                ),
+              ],
             ),
-          ],
-        ),
-      );
-    }
+          ),
+        ],
+      ),
+    );
   }
 }
