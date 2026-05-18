@@ -20,14 +20,10 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
-
   final TrainRepo _repo = TrainRepo();
   bool loading = false;
 
-
-  void onSearchSubmit(String trainData , DateTime selectedDate)
-  {
-
+  void onSearchSubmit(String trainData, DateTime selectedDate) {
     loading = true;
     String trainNumber = trainData;
 
@@ -36,11 +32,9 @@ class _SearchPageState extends State<SearchPage> {
 
     String dateString = "${selectedDate.year}-$month-$day";
     loadJourneyInfo(trainNumber, dateString);
-
   }
 
-  void loadJourneyInfo(String trainData , String date) async
-  {
+  void loadJourneyInfo(String trainData, String date) async {
     loading = true;
     print("Loading finished");
     JourneyDataModel journey = await _repo.getJourneyData(trainData, date);
@@ -48,15 +42,13 @@ class _SearchPageState extends State<SearchPage> {
     TrainModel train = journey.train;
     List<StationModel> stations = journey.station;
 
-    goToTrackingPage(train , stations);
+    goToTrackingPage(train, stations);
   }
 
-  void goToTrackingPage(TrainModel train  , List<StationModel> stations)
-  {
+  void goToTrackingPage(TrainModel train, List<StationModel> stations) {
     loading = false;
-    Navigator.pushNamed(context, "/TrackingPage", arguments: [train , stations]);
+    Navigator.pushNamed(context, "/TrackingPage", arguments: [train, stations]);
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +72,8 @@ class _SearchPageState extends State<SearchPage> {
         top: true,
         left: false,
         right: false,
-        minimum: EdgeInsets.fromLTRB(10, 10, 10, 0),
+        bottom: false,
+        minimum: EdgeInsets.fromLTRB(0, 10, 0, 0),
 
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -89,11 +82,11 @@ class _SearchPageState extends State<SearchPage> {
           children: [
             //Search Area
             Floater(
-              color: context.tertiary,
+              color: context.primary,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
-                spacing: 8,
+                spacing: 16,
                 children: [
                   //buttons
                   TransportOption(),
@@ -102,20 +95,43 @@ class _SearchPageState extends State<SearchPage> {
               ),
             ),
             SizedBox(height: 16),
-            Text(
-              "Recent",
-              style: context.headlineLarge?.copyWith(
-                fontSize: 40,
-                fontWeight: FontWeight(1000),
+            Padding(
+              padding: EdgeInsetsGeometry.only(left: 24),
+              child: Text(
+                "Recent",
+                style: context.headlineLarge?.copyWith(
+                  fontSize: 40,
+                  fontWeight: FontWeight(1000),
+                ),
               ),
             ),
-            SizedBox(height: 8),
+            SizedBox(height: 16),
 
             //Recommendations
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              spacing: 12,
-              children: [],
+            Expanded(
+              child: ListView(
+                children: [
+                  Padding(
+                    padding: EdgeInsetsGeometry.only(left: 24, right: 24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 12,
+                      children: [
+                        SearchResult(),
+                        SearchResult(),
+                        SearchResult(),
+                        SearchResult(),
+                        SearchResult(),
+                        SearchResult(),
+                        SearchResult(),
+                        SearchResult(),
+                        SearchResult(),
+                        SearchResult(),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

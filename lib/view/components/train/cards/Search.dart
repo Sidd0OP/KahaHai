@@ -84,6 +84,13 @@ class _SearchState extends State<Search>
 
       decoration: ShapeDecoration(
         color: context.primary,
+        shadows: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.12),
+            blurRadius: 16,
+            offset: Offset(0, 0),
+          ),
+        ],
         shape: SmoothRectangleBorder(
           borderRadius: BorderRadius.circular(24),
           smoothness: 0.6,

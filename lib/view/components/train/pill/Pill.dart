@@ -25,7 +25,7 @@ class Pill extends StatelessWidget {
         // constraints: BoxConstraints(maxWidth: 91),
         // alignment: Alignment.center,
         decoration: ShapeDecoration(
-          color: selected ? context.primary : context.onSurface,
+          color: selected ? context.onSurface : context.secondary,
           shape: SmoothRectangleBorder(
             borderRadius: BorderRadius.circular(24),
             smoothness: 1,
@@ -38,7 +38,7 @@ class Pill extends StatelessWidget {
           child: Text(
             text,
             style: context.titleMedium?.copyWith(
-              color: selected ? context.onSurface : context.primary,
+              color: selected ? context.primary : context.onSurface,
             ),
           ),
         ),
