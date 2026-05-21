@@ -112,10 +112,10 @@ class _SearchPageState extends State<SearchPage> {
               child: ListView(
                 children: [
                   Padding(
-                    padding: EdgeInsetsGeometry.only(left: 24, right: 24),
+                    padding: EdgeInsetsGeometry.only(left: 16, right: 16),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
-                      spacing: 12,
+                      spacing: 16,
                       children: [
                         SearchResult(),
                         SearchResult(),

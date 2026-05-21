@@ -8,8 +8,8 @@ import 'package:app/view/components/train/map/MarkerController.dart';
 import 'package:app/view/components/train/map/TrainMarker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
-import 'package:latlong2/latlong.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+// import 'package:latlong2/latlong.dart';
 
 class MapDisplay extends StatefulWidget {
   final TrainModel train;
@@ -21,28 +21,40 @@ class MapDisplay extends StatefulWidget {
 }
 
 class _MapDisplayState extends State<MapDisplay> {
-  final MarkerController markerController = MarkerController();
-  final MapController mapController = MapController();
 
-  List<Marker> markers = [];
-  List<Marker> sourceDestinationMarkers = [];
+  Set<AdvancedMarker> markers = {};
+  Set<AdvancedMarker> sourceDestinationMarkers = {};
 
-  late Marker liveTrainMarker = Marker(
-    point: LatLng(widget.train.currentLat!, widget.train.currentLng!),
-    child: TrainMarker(angle: 1.0 , imageUrl: 'assets/png/live_train_marker_v2.png')
-  );
+  late GoogleMapController mapController;
+  late MarkerController markerController;
 
-
-
+  final LatLng _center = const LatLng(28.7041, 77.1025);
 
   double cameraZoom = 5.0;
   int zoomState = 0;
 
-  void displayMarkers() async {
-    await markerController.initMarkers();
-    setState(() {
-      markers = markerController.zoom_5;
+  void _onMapCreated(GoogleMapController controller) => mapController = controller;
 
+  void updateMarkersFromZoom( double cameraZoom)
+  {
+
+    final newZoomState = markerController.getZoomState(cameraZoom);
+    if (newZoomState == zoomState) return;
+
+    setState(() {
+      zoomState = newZoomState;
+      markers = markerController.getMarkersForZoom(newZoomState);
+    });
+  }
+
+  void displayMarkers() async {
+    await markerController.initMarkerIcons();
+    await markerController.initMarkers();
+
+    setState(() {
+      //all train markers
+      markers = markerController.zoom_5;
+      //source destination markers
       sourceDestinationMarkers = markerController.getSourceDestinationMarkers(
         sourceDestinationMarkers,
         widget.train.sourceStationCode,
@@ -51,90 +63,33 @@ class _MapDisplayState extends State<MapDisplay> {
     });
   }
 
-  void updateMarkerFromZoom() {
-    cameraZoom = mapController.camera.zoom;
-    int currentZoomState = zoomState;
 
-    if (cameraZoom <= 5.0) {
-      zoomState = 0;
-    }
-
-    if (cameraZoom > 5.0 && cameraZoom <= 7.0) {
-      zoomState = 0;
-    }
-
-    if (cameraZoom > 7.0 && cameraZoom <= 8.5) {
-      zoomState = 1;
-    }
-
-    if (cameraZoom > 8.5 && cameraZoom <= 9.0) {
-      zoomState = 2;
-    }
-
-    if (cameraZoom > 10.0) {
-      zoomState = 3;
-    }
-
-    if (currentZoomState != zoomState) {
-      print("Changed zoom state to $zoomState");
-
-      currentZoomState = zoomState;
-      setState(() {
-        switch (zoomState) {
-          case 0:
-            markers = markerController.zoom_5;
-            break;
-
-          case 1:
-            markers = markerController.zoom_10;
-            break;
-
-          case 2:
-            markers = markerController.zoom_15;
-            break;
-
-          case 3:
-            markers = markerController.allMarkers;
-            break;
-        }
-      });
-    }
-  }
 
   @override
-  void initState() {
+  void initState()
+  {
     super.initState();
+    markerController = MarkerController();
     displayMarkers();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FlutterMap(
-      mapController: mapController,
-      options: MapOptions(
-        initialCenter: LatLng(28.7041, 77.1025),
-        initialZoom: 6,
-        minZoom: 5,
-        maxZoom: 14,
-        onMapEvent: (e) {
-          if (e is MapEventMove) updateMarkerFromZoom();
-        },
-      ),
-      children: [
-        TileLayer(
-          urlTemplate:
-              'https://api.maptiler.com/maps/outdoor-v4/{z}/{x}/{y}@2x.png?key=9X1VrMpeoWjXrgOaaChQ',
-          userAgentPackageName: 'com.kahahai.app',
-        ),
-        //all train marker
-        MarkerLayer(markers: markers),
-        //source destination marker
-        MarkerLayer(markers: sourceDestinationMarkers),
+    return GoogleMap(
+      mapType: MapType.normal,
+      onMapCreated: _onMapCreated,
+      buildingsEnabled: false,
+      minMaxZoomPreference: MinMaxZoomPreference(5, 14),
+      initialCameraPosition: CameraPosition(target: _center, zoom: 6.0),
 
-        //live train marker
-        MarkerLayer(markers: [liveTrainMarker])
+      onCameraIdle: () async
+      {
+        final zoom = await mapController.getZoomLevel();
+        updateMarkersFromZoom(zoom);
+        // print(zoom);
+      },
+      markers: markers,
 
-      ],
     );
   }
 }

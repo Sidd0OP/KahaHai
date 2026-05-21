@@ -28,7 +28,7 @@ class SearchResult extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 14),
             child: Text(
               "New Delhi Bhopal Shatabdi Express",
-              style: context.titleMedium?.copyWith(fontSize: 16, fontWeight: FontWeight.w500),
+              style: context.titleMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w500),
             ),
           ),
 
