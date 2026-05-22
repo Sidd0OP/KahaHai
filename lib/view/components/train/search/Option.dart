@@ -2,13 +2,13 @@ import 'package:app/view/AppTheme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:smooth_corner/smooth_corner.dart';
 
-class Pill extends StatelessWidget {
+class Option extends StatelessWidget {
   final String text;
 
   final VoidCallback onTapCallback;
   final bool selected;
 
-  const Pill({
+  const Option({
     super.key,
     required this.text,
     required this.onTapCallback,

@@ -4,14 +4,14 @@ import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/data/model/transport/Railway.dart';
 import 'package:app/data/respository/TrainRepo.dart';
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/cards/Floater.dart';
-import 'package:app/view/components/train/container/SearchResult.dart';
-import 'package:app/view/components/train/container/TransportOption.dart';
-import 'package:app/view/components/train/pill/Pill.dart';
+import 'package:app/view/components/train/common/CommonContainer.dart';
+import 'package:app/view/components/train/search/SearchResult.dart';
+import 'package:app/view/components/train/search/OptionContainer.dart';
+import 'package:app/view/components/train/search/Option.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../components/train/cards/Search.dart';
+import '../components/train/search/SearchInput.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -82,7 +82,7 @@ class _SearchPageState extends State<SearchPage> {
 
           children: [
             //Search Area
-            Floater(
+            CommonContainer(
               color: context.primary,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -90,8 +90,8 @@ class _SearchPageState extends State<SearchPage> {
                 spacing: 16,
                 children: [
                   //buttons
-                  TransportOption(),
-                  Search(onSearchSubmit: onSearchSubmit),
+                  OptionContainer(),
+                  SearchInput(onSearchSubmit: onSearchSubmit),
                 ],
               ),
             ),

@@ -1,9 +1,9 @@
 import 'package:app/data/model/object/StationObject.dart';
 import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/container/TrainInfoLarge.dart';
+import 'package:app/view/components/train/large/TrainInfoLarge.dart';
 import 'package:app/view/components/train/container/TrainInfoSmall.dart';
-import 'package:app/view/components/train/map/MapDisplay.dart';
+import 'package:app/view/components/train/map/Map.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -54,7 +54,7 @@ class _TrackingPageState extends State<TrackingPage> {
       child: Stack(
         alignment: Alignment.bottomCenter,
         children: [
-          MapDisplay(train: train),
+          Map(train: train),
 
           AnimatedSlide(
             curve: Curves.easeInOutCubic,

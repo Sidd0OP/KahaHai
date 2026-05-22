@@ -3,17 +3,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_corner/smooth_corner.dart';
 
-class Search extends StatefulWidget {
+class SearchInput extends StatefulWidget {
 
   final void Function(String trainData, DateTime date) onSearchSubmit;
 
-  const Search({super.key , required this.onSearchSubmit});
+  const SearchInput({super.key , required this.onSearchSubmit});
 
   @override
-  State<Search> createState() => _SearchState();
+  State<SearchInput> createState() => _SearchInputState();
 }
 
-class _SearchState extends State<Search>
+class _SearchInputState extends State<SearchInput>
 {
   static const monthNamesShort = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',

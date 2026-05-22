@@ -10,16 +10,16 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 // import 'package:latlong2/latlong.dart';
 
-class MapDisplay extends StatefulWidget {
+class Map extends StatefulWidget {
   final TrainObject train;
 
-  const MapDisplay({super.key, required this.train});
+  const Map({super.key, required this.train});
 
   @override
-  State<MapDisplay> createState() => _MapDisplayState();
+  State<Map> createState() => _MapState();
 }
 
-class _MapDisplayState extends State<MapDisplay> {
+class _MapState extends State<Map> {
 
   Set<AdvancedMarker> markers = {};
   Set<AdvancedMarker> sourceDestinationMarkers = {};

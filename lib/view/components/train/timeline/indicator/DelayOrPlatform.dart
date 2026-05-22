@@ -3,12 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_corner/smooth_corner.dart';
 
-class StationInfo extends StatelessWidget {
+class DelayOrPlatform extends StatelessWidget {
   //time or platfrom
   final int value;
   final int isHalt;
 
-  const StationInfo({super.key, required this.isHalt, required this.value});
+  const DelayOrPlatform({super.key, required this.isHalt, required this.value});
 
   @override
   Widget build(BuildContext context) {

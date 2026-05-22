@@ -1,5 +1,5 @@
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/pill/StationInfo.dart';
+import 'package:app/view/components/train/timeline/indicator/DelayOrPlatform.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -61,7 +61,7 @@ class Name extends StatelessWidget {
             maintainSize: false,
             maintainAnimation: true,
             maintainState: true,
-            child: StationInfo(isHalt: isHalt, value: value),
+            child: DelayOrPlatform(isHalt: isHalt, value: value),
           ),
         ],
       ),

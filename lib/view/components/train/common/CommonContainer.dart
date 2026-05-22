@@ -2,12 +2,12 @@ import 'package:app/view/AppTheme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:smooth_corner/smooth_corner.dart';
 
-class Floater extends StatelessWidget{
+class CommonContainer extends StatelessWidget{
 
   final Widget child;
   final Color color;
 
-  const Floater({
+  const CommonContainer({
     super.key,
     required this.child,
     required this.color

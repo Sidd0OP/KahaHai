@@ -15,8 +15,6 @@ class Heading extends StatelessWidget{
 
     return Container(
         height: 48.0,
-        // constraints: BoxConstraints(maxWidth: 91),
-        // alignment: Alignment.center,
 
         decoration: ShapeDecoration(
           color: color.tertiary,

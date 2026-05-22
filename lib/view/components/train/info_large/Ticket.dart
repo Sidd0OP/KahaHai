@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:smooth_corner/smooth_corner.dart';
 
-import 'Floater.dart';
+import '../common/CommonContainer.dart';
 
 class Ticket extends StatelessWidget {
   final TrainObject train;
@@ -72,7 +72,7 @@ class Ticket extends StatelessWidget {
       onTap: onTicketTapCallback,
       child: Padding(
         padding: EdgeInsetsGeometry.fromLTRB(16, 0, 16, 0),
-        child: Floater(
+        child: CommonContainer(
           color: ticketColor,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,

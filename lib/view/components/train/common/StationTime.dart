@@ -3,8 +3,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_corner/smooth_corner.dart';
 
-class SourceDestination extends StatelessWidget {
-  const SourceDestination({super.key});
+class StationTime extends StatelessWidget {
+  const StationTime({super.key});
 
   Widget _textBlock(BuildContext context, Color leftColor , Color rightColor) {
     return Padding(

@@ -1,5 +1,5 @@
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/pill/StationInfo.dart';
+import 'package:app/view/components/train/timeline/indicator/DelayOrPlatform.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_corner/smooth_corner.dart';
@@ -58,7 +58,7 @@ class Timing extends StatelessWidget {
                 visible: delayDeparture > 0,
                 maintainSize: true,
                 maintainAnimation: true,
-                maintainState: true,child: StationInfo(isHalt: 0,value: delayDeparture,)
+                maintainState: true,child: DelayOrPlatform(isHalt: 0,value: delayDeparture,)
               ),
             ],
           ),

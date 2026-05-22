@@ -1,18 +1,18 @@
 import 'package:flutter/cupertino.dart';
 
-import '../cards/Search.dart';
-import '../pill/Pill.dart';
+import 'SearchInput.dart';
+import 'Option.dart';
 
-class TransportOption extends StatefulWidget{
+class OptionContainer extends StatefulWidget{
 
-  const TransportOption({super.key});
+  const OptionContainer({super.key});
 
   @override
-  State<TransportOption> createState() => _TransportOptionState();
+  State<OptionContainer> createState() => _OptionContainerState();
 }
 
 
-class _TransportOptionState extends State<TransportOption>{
+class _OptionContainerState extends State<OptionContainer>{
 
   String currentTransportState = "Train";
 
@@ -33,19 +33,19 @@ class _TransportOptionState extends State<TransportOption>{
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 6,
         children: [
-          Expanded(child: Pill(
+          Expanded(child: Option(
               text: "Train",
               selected: currentTransportState == "Train",
               onTapCallback: () => changeTransportState("Train"))
           ),
 
-          Expanded(child: Pill(
+          Expanded(child: Option(
             text: "Flight",
               selected: currentTransportState == "Flight",
             onTapCallback: () => changeTransportState("Flight"))
           ),
 
-          Expanded(child: Pill(
+          Expanded(child: Option(
             text: "Bus",
               selected: currentTransportState == "Bus",
             onTapCallback: () => changeTransportState("Bus"))

@@ -1,7 +1,7 @@
 
 import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/cards/Ticket.dart';
+import 'package:app/view/components/train/info_large/Ticket.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';

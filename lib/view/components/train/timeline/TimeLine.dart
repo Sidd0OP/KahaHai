@@ -2,8 +2,8 @@ import 'dart:collection';
 
 import 'package:app/data/model/object/StationObject.dart';
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/container/Station.dart';
-import 'package:app/view/components/train/indicators/ThreeDots.dart';
+import 'package:app/view/components/train/timeline/cards/Station.dart';
+import 'package:app/view/components/train/timeline/indicator/ThreeDots.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

@@ -4,14 +4,15 @@ import 'package:app/data/model/object/StationObject.dart';
 import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
 
-import 'package:app/view/components/train/container/TimeLine.dart';
+import 'package:app/view/components/train/timeline/TimeLine.dart';
 
-import 'package:app/view/components/train/cards/Ticket.dart';
-import 'package:app/view/components/train/pill/Heading.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+
+import 'Heading.dart';
+import 'Ticket.dart';
 
 
 
