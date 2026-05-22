@@ -1,4 +1,4 @@
-class StationModel {
+class StationObject {
 
   int sequence;
   String stationCode;
@@ -13,7 +13,7 @@ class StationModel {
   double distanceFromSourceKm;
   int delayDeparture = 0;
 
-  StationModel({
+  StationObject({
     required this.sequence,
     required this.stationCode,
     required this.stationName,
@@ -27,9 +27,9 @@ class StationModel {
 
 
   //static data
-  factory StationModel.fromJson(Map<String, dynamic> json)
+  factory StationObject.fromJson(Map<String, dynamic> json)
   {
-    return StationModel(
+    return StationObject(
       sequence: (json["sequence"] as num?)?.toInt() ?? 0,
 
       stationCode: json["stationCode"] ?? "",

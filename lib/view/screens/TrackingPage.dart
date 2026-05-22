@@ -1,15 +1,12 @@
-import 'package:app/data/model/train/StationModel.dart';
-import 'package:app/data/model/train/TrainModel.dart';
-import 'package:app/data/respository/TrainRepo.dart';
+import 'package:app/data/model/object/StationObject.dart';
+import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
 import 'package:app/view/components/train/container/TrainInfoLarge.dart';
-import 'package:app/view/components/train/cards/Ticket.dart';
 import 'package:app/view/components/train/container/TrainInfoSmall.dart';
 import 'package:app/view/components/train/map/MapDisplay.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/model/train/JourneyModel.dart';
 
 class TrackingPage extends StatefulWidget {
   const TrackingPage({super.key});
@@ -21,8 +18,8 @@ class TrackingPage extends StatefulWidget {
 class _TrackingPageState extends State<TrackingPage> {
   bool expandedState = false;
 
-  late TrainModel train;
-  late List<StationModel> stations;
+  late TrainObject train;
+  late List<StationObject> stations;
 
   //cool
   void onTapCallback() {
@@ -45,8 +42,8 @@ class _TrackingPageState extends State<TrackingPage> {
     List<dynamic> trainStationData =
     (ModalRoute.of(context)?.settings.arguments as List<dynamic>);
 
-    train = trainStationData[0] as TrainModel;
-    stations = trainStationData[1] as List<StationModel>;
+    train = trainStationData[0] as TrainObject;
+    stations = trainStationData[1] as List<StationObject>;
 
   }
 
@@ -65,7 +62,7 @@ class _TrackingPageState extends State<TrackingPage> {
             duration: Duration(milliseconds: 880),
 
             child: TrainInfoSmall(
-              train: train,
+              trainObject: train,
               onTapCallback: onTapCallback,
               onCancelCallback: onCancelCallback,
             ),

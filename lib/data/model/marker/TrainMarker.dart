@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:latlng/latlng.dart';
 
-class PositionModel {
+class TrainMarker {
   final String trainNumber;
   final String trainName;
 
@@ -14,7 +14,7 @@ class PositionModel {
 
   final double angle;
 
-  PositionModel({
+  TrainMarker({
     required this.trainNumber,
     required this.trainName,
     required this.currentLat,
@@ -24,7 +24,7 @@ class PositionModel {
     required this.angle,
   });
 
-  factory PositionModel.fromJson(Map<String, dynamic> json) {
+  factory TrainMarker.fromJson(Map<String, dynamic> json) {
 
     double currentLat = (json["current_lat"] as num).toDouble();
     double currentLng = (json["current_lng"] as num).toDouble();
@@ -34,9 +34,9 @@ class PositionModel {
 
     double angle = calculateBearing(currentLat, currentLng, nextLat, nextLng);
 
-    return PositionModel(
-      trainNumber: json["train_number"] as String,
-      trainName: json["train_name"] as String,
+    return TrainMarker(
+      trainNumber: json["train_number"]?.toString() ?? " ",
+      trainName: json["train_name"]?.toString() ?? " ",
       currentLat: currentLat,
       currentLng: currentLng,
       nextLat: nextLat,

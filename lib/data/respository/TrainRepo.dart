@@ -1,36 +1,53 @@
-import 'package:app/data/model/train/PositionModel.dart';
-import 'package:app/data/model/train/StationModel.dart';
+import 'package:app/data/model/marker/TrainMarker.dart';
+import 'package:app/data/model/object/StationObject.dart';
+import 'package:app/data/model/object/TrainObject.dart';
+import 'package:app/data/model/transport/Railway.dart';
+import 'package:app/data/services/TrainService.dart';
 
-import '../model/train/TrainModel.dart';
-import '../model/train/JourneyModel.dart';
-import '../services/TrainService.dart';
 
 class TrainRepo {
 
+  /*
 
-  Future<List<PositionModel>> getAllTrainPositions() async
+  - Get Json From API
+
+  - Convert Json to Objects, catch or throw exceptions if faults found
+
+  - Return the objects
+
+  */
+
+
+  Future<List<TrainMarker>> getAllTrainPositions() async
   {
-    final jsonObject = await TrainService().getAllTrainMapData();
+    Map<String, dynamic> jsonObject= {};
 
-    if (jsonObject["success"] != true) {
-      //throw exception
+    try{
+      jsonObject = await TrainService().getAllTrainMapData();
+    }catch(e){
+      throw Exception("Api call failed to get all train position in Service");
+    }
+
+    if (jsonObject["success"] != null && jsonObject["success"] != true)
+    {
+      throw Exception("Failed to parse json of Get All train Positions in Repo");
+    }
+
+    if(jsonObject["data"] == null)
+    {
+      throw Exception("Data element is null in json of Get All train Positions in Repo");
     }
 
     List<dynamic> trainData = jsonObject["data"];
 
-    return trainData
-        .where((trainJson) {
-      return trainJson["current_lat"] != null &&
-          trainJson["current_lng"] != null &&
-          trainJson["next_lat"] != null &&
-          trainJson["next_lng"] != null;
-    })
-        .map((train) => PositionModel.fromJson(train))
-        .toList();
+    return trainData.where((trainJson) {
+      return trainJson["current_lat"] != null && trainJson["current_lng"] != null &&
+          trainJson["next_lat"] != null && trainJson["next_lng"] != null;
+      }
+    ).map((trainJson) => TrainMarker.fromJson(trainJson)).toList();
   }
 
 
-  //------------------------------------------------------------------------
 
   /*
 
@@ -47,35 +64,38 @@ class TrainRepo {
 
      */
 
-  Future<JourneyDataModel> getJourneyData(String trainNumber, String date) async {
+  Future<Railway> getJourneyData(String trainNumber, String date) async {
 
+    Map<String, dynamic> jsonObject= {};
 
+    try{
+      jsonObject = await TrainService().getTrainData("full",trainNumber,date);
+    }catch(e){
+      throw Exception("Api call failed to get journey data in train Service");
+    }
 
-    final jsonObject = await TrainService().getTrainData(
-      "full",
-      trainNumber,
-      date,
-    );
-
-    print("DEBUG" + trainNumber + " " + date);
-
-    if (jsonObject["success"] != true)
+    if (jsonObject["success"] != null && jsonObject["success"] != true)
     {
-      //throw exception
+      throw Exception("Failed to parse json of journey data in Repo");
+    }
+
+    if (jsonObject["data"] == null)
+    {
+      throw Exception("Data element is null in json of get journey data in Repo");
     }
 
     Map<String, dynamic> trainData = jsonObject["data"];
 
     //Train from train
-    TrainModel train = TrainModel.fromJson(trainData["train"]);
+    TrainObject train = TrainObject.fromJson(trainData["train"]);
 
     //Stations from route
-    List<StationModel> stations = (trainData["route"] as List<dynamic>)
-        .map((stationObject) => StationModel.fromJson(stationObject))
+    List<StationObject> stations = (trainData["route"] as List<dynamic>)
+        .map((stationObject) => StationObject.fromJson(stationObject))
         .toList();
 
-    Map<String, StationModel> stationCodeMap = {};
-    for (StationModel model in stations) {
+    Map<String, StationObject> stationCodeMap = {};
+    for (StationObject model in stations) {
       stationCodeMap[model.stationCode] = model;
     }
 
@@ -93,13 +113,13 @@ class TrainRepo {
       _updateStationLiveDetails(liveStations, stationCodeMap);
     }
 
-    return JourneyDataModel(train: train, station: stations);
+    return Railway(train: train, station: stations);
   }
 
   //------------------------------------------------------------------------
 
-  Future<void> getOnlyLiveJourneyData(TrainModel train,
-      List<StationModel> stations,) async {}
+  Future<void> getOnlyLiveJourneyData(TrainObject train,
+      List<StationObject> stations,) async {}
 
 
 //|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
@@ -107,7 +127,7 @@ class TrainRepo {
 
   void _updateStationLiveDetails(
       List<dynamic> liveStations,
-      Map<String, StationModel> stationCodeMap
+      Map<String, StationObject> stationCodeMap
       )
   {
     for (int i = 0; i < liveStations.length; i++) {

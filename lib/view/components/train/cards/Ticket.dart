@@ -1,4 +1,4 @@
-import 'package:app/data/model/train/TrainModel.dart';
+import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
@@ -7,7 +7,7 @@ import 'package:smooth_corner/smooth_corner.dart';
 import 'Floater.dart';
 
 class Ticket extends StatelessWidget {
-  final TrainModel train;
+  final TrainObject train;
   final Color ticketColor;
   final Color sourceDestinationColor;
   final VoidCallback onTicketTapCallback;

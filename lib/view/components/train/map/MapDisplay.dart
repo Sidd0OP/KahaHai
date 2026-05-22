@@ -1,18 +1,17 @@
 import 'dart:ffi';
 
-import 'package:app/data/model/train/PositionModel.dart';
-import 'package:app/data/model/train/TrainModel.dart';
+import 'package:app/data/model/marker/TrainMarker.dart';
+import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/data/respository/TrainRepo.dart';
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/map/logic/MarkerController.dart';
-import 'package:app/view/components/train/map/TrainMarker.dart';
+import 'package:app/view/components/train/map/MarkerController.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 // import 'package:latlong2/latlong.dart';
 
 class MapDisplay extends StatefulWidget {
-  final TrainModel train;
+  final TrainObject train;
 
   const MapDisplay({super.key, required this.train});
 

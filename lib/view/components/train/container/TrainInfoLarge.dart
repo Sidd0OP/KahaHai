@@ -1,26 +1,24 @@
 import 'dart:ffi';
 
-import 'package:app/data/model/train/StationModel.dart';
+import 'package:app/data/model/object/StationObject.dart';
+import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/cards/Timing.dart';
-import 'package:app/view/components/train/cards/Name.dart';
+
 import 'package:app/view/components/train/container/TimeLine.dart';
-import 'package:app/view/components/train/cards/Floater.dart';
+
 import 'package:app/view/components/train/cards/Ticket.dart';
 import 'package:app/view/components/train/pill/Heading.dart';
-import 'package:app/view/components/train/pill/Pill.dart';
-import 'package:app/view/components/train/pill/SourceDestination.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:smooth_corner/smooth_corner.dart';
 
-import '../../../../data/model/train/TrainModel.dart';
+
 
 class TrainInfoLarge extends StatefulWidget {
 
-  final TrainModel train;
-  final List<StationModel> stations;
+  final TrainObject train;
+  final List<StationObject> stations;
   final VoidCallback onTapCallback;
 
   const TrainInfoLarge({
@@ -131,7 +129,7 @@ class _TrainInfoLargeState extends State<TrainInfoLarge> {
                 shrinkWrap: true,
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 children: [
-                  Center(child: TimeLine(stationModels: widget.stations)),
+                  Center(child: TimeLine(stationObjects: widget.stations)),
                 ],
               ),
             ),

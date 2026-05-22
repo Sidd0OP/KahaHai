@@ -1,4 +1,4 @@
-class TrainModel {
+class TrainObject {
 
   //static details
   String trainNumber;
@@ -19,7 +19,7 @@ class TrainModel {
   double? currentLng;
 
 
-  TrainModel({
+  TrainObject({
     required this.trainNumber,
     required this.trainName,
     required this.sourceStationCode,
@@ -32,8 +32,8 @@ class TrainModel {
     required this.distanceKm,
   });
 
-  factory TrainModel.fromJson(Map<String, dynamic> json) {
-    return TrainModel(
+  factory TrainObject.fromJson(Map<String, dynamic> json) {
+    return TrainObject(
 
       trainNumber: json["trainNumber"] ?? "",
       trainName: json["trainName"] ?? "",
@@ -52,7 +52,6 @@ class TrainModel {
   void updateLiveDetails(Map<String , dynamic> liveData , Map<String , dynamic> liveLocation)
   {
     journeyDate = liveData["journeyDate"];
-
     currentLat = liveLocation["latitude"]?.toDouble();
     currentLng = liveLocation["longitude"]?.toDouble();
     currentDistanceKm = liveData["distanceFromOriginKm"]?.toDouble();

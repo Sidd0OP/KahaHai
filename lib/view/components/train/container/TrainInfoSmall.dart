@@ -1,4 +1,5 @@
-import 'package:app/data/model/train/TrainModel.dart';
+
+import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
 import 'package:app/view/components/train/cards/Ticket.dart';
 import 'package:flutter/cupertino.dart';
@@ -8,12 +9,12 @@ import 'package:smooth_corner/smooth_corner.dart';
 
 class TrainInfoSmall extends StatefulWidget {
 
-  final TrainModel train;
+  final TrainObject trainObject;
 
   final VoidCallback onTapCallback;
   final VoidCallback onCancelCallback;
 
-  const TrainInfoSmall({super.key, required this.train, required this.onTapCallback, required this.onCancelCallback});
+  const TrainInfoSmall({super.key, required this.trainObject, required this.onTapCallback, required this.onCancelCallback});
 
   @override
   State<TrainInfoSmall> createState() => _TrainInfoSmallState();
@@ -105,7 +106,7 @@ class _TrainInfoSmallState extends State<TrainInfoSmall> {
           ),
 
           Ticket(
-            train: widget.train,
+            train: widget.trainObject,
             ticketColor: context.primary,
             sourceDestinationColor: context.tertiary,
             onTicketTapCallback: onTicketTapCallback,

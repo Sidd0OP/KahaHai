@@ -1,9 +1,7 @@
-import 'package:app/data/model/train/PositionModel.dart';
-import 'package:app/data/model/train/StationMarkerModel.dart';
+import 'package:app/data/model/marker/TrainMarker.dart';
+import 'package:app/data/model/marker/StationMarker.dart';
 import 'package:app/data/respository/StationRepo.dart';
 import 'package:app/data/respository/TrainRepo.dart';
-import 'package:app/view/components/train/map/StationMarker.dart';
-import 'package:app/view/components/train/map/TrainMarker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -14,7 +12,7 @@ class MarkerController {
   final TrainRepo _repo = TrainRepo();
   final StationRepo _stationRepo = StationRepo();
 
-  List<PositionModel> allTrainPositionData = [];
+  List<TrainMarker> allTrainPositionData = [];
 
   Set<AdvancedMarker> zoom_5 = {};
   Set<AdvancedMarker> zoom_10 = {};
@@ -63,8 +61,8 @@ class MarkerController {
   Set<AdvancedMarker> getSourceDestinationMarkers(Set<AdvancedMarker> sourceDestinationMarkers, String sourceCode, String destinationCode,)
   {
 
-    StationMarkerModel? sourceMarker = _stationRepo.getStationMarkerFromStationCode(sourceCode);
-    StationMarkerModel? destinationMarker = _stationRepo.getStationMarkerFromStationCode(destinationCode);
+    StationMarker? sourceMarker = _stationRepo.getStationMarkerFromStationCode(sourceCode);
+    StationMarker? destinationMarker = _stationRepo.getStationMarkerFromStationCode(destinationCode);
 
     if (sourceMarker != null && destinationMarker != null) {
       sourceDestinationMarkers.add(

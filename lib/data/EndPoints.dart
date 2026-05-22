@@ -1,4 +1,4 @@
-class ApiEndPoints {
+class EndPoints {
 
 
   //Trains

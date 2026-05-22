@@ -1,19 +1,19 @@
-class StationMarkerModel {
+class StationMarker {
   String stationName;
   String stationCode;
 
   double lat;
   double lng;
 
-  StationMarkerModel({
+  StationMarker({
     required this.stationName,
     required this.stationCode,
     required this.lat,
     required this.lng,
   });
 
-  factory StationMarkerModel.fromJson(Map<String, dynamic> json) {
-    return StationMarkerModel(
+  factory StationMarker.fromJson(Map<String, dynamic> json) {
+    return StationMarker(
       stationName: json["stationName"],
       stationCode: json["stationCode"],
       lat: double.parse(json["lat"]) ,

@@ -1,6 +1,6 @@
 import 'dart:collection';
 
-import 'package:app/data/model/train/StationModel.dart';
+import 'package:app/data/model/object/StationObject.dart';
 import 'package:app/view/AppTheme.dart';
 import 'package:app/view/components/train/container/Station.dart';
 import 'package:app/view/components/train/indicators/ThreeDots.dart';
@@ -8,9 +8,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class TimeLine extends StatefulWidget {
-  final List<StationModel> stationModels;
 
-  const TimeLine({super.key, required this.stationModels});
+  final List<StationObject> stationObjects;
+
+  const TimeLine({super.key, required this.stationObjects});
 
   @override
   State<TimeLine> createState() => _TimeLineState();
@@ -19,27 +20,27 @@ class TimeLine extends StatefulWidget {
 class _TimeLineState extends State<TimeLine> {
   List<Widget> FINAL_TIMELINE_STATION_WIDGETS = [];
 
-  List<StationModel> haltStationModelList = [];
+  List<StationObject> haltStationObjectList = [];
 
   //all skip stations and three dots after current halt station
-  Map<StationModel, List<StationModel>> skipStationsAfterHaltMap = {};
-  Map<StationModel, Widget> threeDotsForHaltStationMap = {};
+  Map<StationObject, List<StationObject>> skipStationsAfterHaltMap = {};
+  Map<StationObject, Widget> threeDotsForHaltStationMap = {};
 
   //all enabled thee dots corresponding to the halt station
-  HashSet<StationModel> enabledSet = HashSet();
+  HashSet<StationObject> enabledSet = HashSet();
 
   void fillTimeLineStationWidget() {
-    for (StationModel halt in haltStationModelList)
+    for (StationObject halt in haltStationObjectList)
     {
 
-      FINAL_TIMELINE_STATION_WIDGETS.add(Station(stationModel: halt));
+      FINAL_TIMELINE_STATION_WIDGETS.add(Station(stationObject: halt));
 
       if (enabledSet.contains(halt))
       {
-        List<StationModel> skipStations = skipStationsAfterHaltMap[halt]!;
-        for(StationModel skip in skipStations)
+        List<StationObject> skipStations = skipStationsAfterHaltMap[halt]!;
+        for(StationObject skip in skipStations)
         {
-          FINAL_TIMELINE_STATION_WIDGETS.add(Station(stationModel: skip));
+          FINAL_TIMELINE_STATION_WIDGETS.add(Station(stationObject: skip));
         }
 
       }else{
@@ -53,7 +54,7 @@ class _TimeLineState extends State<TimeLine> {
     }
   }
 
-  void onThreeDotTap(StationModel haltStation) {
+  void onThreeDotTap(StationObject haltStation) {
 
     print("onThreeDotTap");
 
@@ -75,20 +76,20 @@ class _TimeLineState extends State<TimeLine> {
   void initState() {
     super.initState();
 
-    StationModel currModel;
-    StationModel? currHaltStation;
+    StationObject currModel;
+    StationObject? currHaltStation;
     bool threeDotsAssignedForCurrentHaltStation = false;
 
-    for (int i = 0; i < widget.stationModels.length; i++)
+    for (int i = 0; i < widget.stationObjects.length; i++)
     {
-      currModel = widget.stationModels[i];
+      currModel = widget.stationObjects[i];
 
       //station type is halt
       if (currModel.isHalt == 1) {
         threeDotsAssignedForCurrentHaltStation = false;
         currHaltStation = currModel;
 
-        haltStationModelList.add(currModel);
+        haltStationObjectList.add(currModel);
         skipStationsAfterHaltMap[currModel] = [];
       } else {
 

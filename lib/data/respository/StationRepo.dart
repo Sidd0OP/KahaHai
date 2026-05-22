@@ -1,13 +1,13 @@
 import 'dart:collection';
 import 'dart:convert';
 
-import 'package:app/data/model/train/StationMarkerModel.dart';
+import 'package:app/data/model/marker/StationMarker.dart';
 import 'package:flutter/services.dart';
 
 class StationRepo {
 
 
-  final Map<String , StationMarkerModel> stationMarkerMap = {};
+  final Map<String , StationMarker> stationMarkerMap = {};
   bool loadedStations =  false;
 
   //noice finally java
@@ -21,14 +21,14 @@ class StationRepo {
 
     List<dynamic> jsonList = jsonDecode(jsonString);
 
-    StationMarkerModel model;
+    StationMarker model;
 
     for (var jsonObject in jsonList)
     {
       //duct tape code
       if(jsonObject == null)continue;
 
-      model = StationMarkerModel.fromJson(jsonObject as Map<String, dynamic>);
+      model = StationMarker.fromJson(jsonObject as Map<String, dynamic>);
       stationMarkerMap[model.stationCode] = model;
     }
 
@@ -37,7 +37,7 @@ class StationRepo {
   }
 
                       // it helps
-  StationMarkerModel? getStationMarkerFromStationCode(String stationCode)
+  StationMarker? getStationMarkerFromStationCode(String stationCode)
   {
     if(!loadedStations)return null;
     return stationMarkerMap[stationCode];

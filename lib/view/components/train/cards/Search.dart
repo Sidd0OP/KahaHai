@@ -5,8 +5,6 @@ import 'package:smooth_corner/smooth_corner.dart';
 
 class Search extends StatefulWidget {
 
-
-
   final void Function(String trainData, DateTime date) onSearchSubmit;
 
   const Search({super.key , required this.onSearchSubmit});

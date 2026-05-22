@@ -1,6 +1,7 @@
-import 'package:app/data/model/train/JourneyModel.dart';
-import 'package:app/data/model/train/StationModel.dart';
-import 'package:app/data/model/train/TrainModel.dart';
+
+import 'package:app/data/model/object/StationObject.dart';
+import 'package:app/data/model/object/TrainObject.dart';
+import 'package:app/data/model/transport/Railway.dart';
 import 'package:app/data/respository/TrainRepo.dart';
 import 'package:app/view/AppTheme.dart';
 import 'package:app/view/components/train/cards/Floater.dart';
@@ -37,15 +38,15 @@ class _SearchPageState extends State<SearchPage> {
   void loadJourneyInfo(String trainData, String date) async {
     loading = true;
     print("Loading finished");
-    JourneyDataModel journey = await _repo.getJourneyData(trainData, date);
+    Railway journey = await _repo.getJourneyData(trainData, date);
 
-    TrainModel train = journey.train;
-    List<StationModel> stations = journey.station;
+    TrainObject train = journey.train;
+    List<StationObject> stations = journey.station;
 
     goToTrackingPage(train, stations);
   }
 
-  void goToTrackingPage(TrainModel train, List<StationModel> stations) {
+  void goToTrackingPage(TrainObject train, List<StationObject> stations) {
     loading = false;
     Navigator.pushNamed(context, "/TrackingPage", arguments: [train, stations]);
   }

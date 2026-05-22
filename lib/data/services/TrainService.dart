@@ -1,22 +1,31 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'ApiEndPoints.dart';
+import '../EndPoints.dart';
 
 class TrainService {
-  Future<Map<String, dynamic>> getAllTrainMapData() async {
+
+
+  Future<Map<String, dynamic>> getAllTrainMapData() async
+  {
+
     var response = await http.get(
-      Uri.https(ApiEndPoints.baseUrl, ApiEndPoints.allTrainMaps, {
-        'apiKey': ApiEndPoints.apiKey,
-      }),
+      Uri.https(
+          EndPoints.baseUrl,
+          EndPoints.allTrainMaps,
+          {'apiKey': EndPoints.apiKey}
+      ),
     );
 
     if (response.statusCode != 200)
     {
-      //throw an exception
+      throw Exception("Http response code is not 200 at getAllTrainMapData");
     }
 
     return jsonDecode(response.body);
   }
+
+
+
 
   Future<Map<String, dynamic>> getTrainData(
       //dataType => live / static / full
@@ -24,22 +33,26 @@ class TrainService {
     String trainNumber,
     String date,
 
-  ) async {
+  ) async
+  {
+
+
     var response = await http.get(
       Uri.https(
-        ApiEndPoints.baseUrl,
-        "${ApiEndPoints.liveTrainTracking}$trainNumber",
+        EndPoints.baseUrl,
+        "${EndPoints.liveTrainTracking}$trainNumber",
         {
           'journeyDate': date,
           'dataType': dataType,
           'dataProvider': "railradar",
-          'apiKey': ApiEndPoints.apiKey,
+          'apiKey': EndPoints.apiKey,
         },
       ),
     );
 
-    if (response.statusCode != 200) {
-      //throw an exception
+    if (response.statusCode != 200)
+    {
+      throw Exception("Http response code is not 200 at getTrainData");
     }
 
     return jsonDecode(response.body);

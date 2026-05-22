@@ -1,15 +1,15 @@
-import 'package:app/data/model/train/StationModel.dart';
+import 'package:app/data/model/object/StationObject.dart';
 import 'package:app/view/components/train/cards/Timing.dart';
 import 'package:app/view/components/train/cards/Name.dart';
+import 'package:app/view/components/train/indicators/Dot.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../indicators/Dot.dart';
 
 class Station extends StatelessWidget {
-  final StationModel stationModel;
+  final StationObject stationObject;
 
-  const Station({super.key, required this.stationModel});
+  const Station({super.key, required this.stationObject});
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +20,10 @@ class Station extends StatelessWidget {
         spacing: 12,
         children: [
           Name(
-            name: stationModel.stationName,
-            isHalt: stationModel.isHalt,
-            platform: stationModel.platform,
-            delayDeparture: stationModel.delayDeparture,
+            name: stationObject.stationName,
+            isHalt: stationObject.isHalt,
+            platform: stationObject.platform,
+            delayDeparture: stationObject.delayDeparture,
           ),
 
           Dot(),
@@ -34,12 +34,12 @@ class Station extends StatelessWidget {
             maintainAnimation: true,
             maintainState: true,
             child: Timing(
-              scheduledArrival: stationModel.scheduledArrival,
-              scheduledDeparture: stationModel.scheduledDeparture,
-              actualArrival: stationModel.actualArrival,
-              actualDeparture: stationModel.actualDeparture,
+              scheduledArrival: stationObject.scheduledArrival,
+              scheduledDeparture: stationObject.scheduledDeparture,
+              actualArrival: stationObject.actualArrival,
+              actualDeparture: stationObject.actualDeparture,
 
-              delayDeparture: stationModel.delayDeparture,
+              delayDeparture: stationObject.delayDeparture,
             ),
           ),
         ],
