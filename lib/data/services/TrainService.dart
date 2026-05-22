@@ -10,7 +10,8 @@ class TrainService {
       }),
     );
 
-    if (response.statusCode != 200) {
+    if (response.statusCode != 200)
+    {
       //throw an exception
     }
 
