@@ -14,9 +14,9 @@ class TrainObject {
 
   //live details
   String? journeyDate;
-  double? currentDistanceKm;
-  double? currentLat;
-  double? currentLng;
+  double? currentDistanceKm = 0;
+  double? currentLat = 0;
+  double? currentLng = 0;
 
 
   TrainObject({
@@ -49,11 +49,15 @@ class TrainObject {
   }
 
 
-  void updateLiveDetails(Map<String , dynamic> liveData , Map<String , dynamic> liveLocation)
+  void updateLiveDetails(Map<String , dynamic> liveData)
   {
     journeyDate = liveData["journeyDate"];
+
+    if(liveData["currentLocation"] == null)return;
+    Map<String , dynamic> liveLocation = liveData["currentLocation"];
+
     currentLat = liveLocation["latitude"]?.toDouble();
     currentLng = liveLocation["longitude"]?.toDouble();
-    currentDistanceKm = liveData["distanceFromOriginKm"]?.toDouble();
+    currentDistanceKm = liveLocation["distanceFromOriginKm"]?.toDouble();
   }
 }

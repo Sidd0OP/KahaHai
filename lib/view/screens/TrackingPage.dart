@@ -1,8 +1,8 @@
 import 'package:app/data/model/object/StationObject.dart';
 import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/large/TrainInfoLarge.dart';
-import 'package:app/view/components/train/container/TrainInfoSmall.dart';
+import 'package:app/view/components/train/info_large/TrainInfoLarge.dart';
+import 'package:app/view/components/train/info_small/TrainInfoSmall.dart';
 import 'package:app/view/components/train/map/Map.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

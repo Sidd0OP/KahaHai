@@ -7,7 +7,6 @@ import 'package:app/view/AppTheme.dart';
 import 'package:app/view/components/train/common/CommonContainer.dart';
 import 'package:app/view/components/train/search/SearchResult.dart';
 import 'package:app/view/components/train/search/OptionContainer.dart';
-import 'package:app/view/components/train/search/Option.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

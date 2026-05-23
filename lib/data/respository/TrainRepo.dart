@@ -7,12 +7,15 @@ import 'package:app/data/services/TrainService.dart';
 
 class TrainRepo {
 
+  //to update live station details
+  Map<String, StationObject> stationCodeMap = {};
+
+
   /*
 
   - Get Json From API
 
   - Convert Json to Objects, catch or throw exceptions if faults found
-
   - Return the objects
 
   */
@@ -66,7 +69,11 @@ class TrainRepo {
 
   Future<Railway> getJourneyData(String trainNumber, String date) async {
 
-    Map<String, dynamic> jsonObject= {};
+    Map<String, dynamic> jsonObject = {};
+    Map<String, dynamic> trainStaticLiveData = {};
+
+    TrainObject train;
+    List<StationObject> stations;
 
     try{
       jsonObject = await TrainService().getTrainData("full",trainNumber,date);
@@ -84,33 +91,35 @@ class TrainRepo {
       throw Exception("Data element is null in json of get journey data in Repo");
     }
 
-    Map<String, dynamic> trainData = jsonObject["data"];
+    trainStaticLiveData = jsonObject["data"];
 
-    //Train from train
-    TrainObject train = TrainObject.fromJson(trainData["train"]);
-
-    //Stations from route
-    List<StationObject> stations = (trainData["route"] as List<dynamic>)
-        .map((stationObject) => StationObject.fromJson(stationObject))
-        .toList();
-
-    Map<String, StationObject> stationCodeMap = {};
-    for (StationObject model in stations) {
-      stationCodeMap[model.stationCode] = model;
+    if (trainStaticLiveData["train"] == null || trainStaticLiveData["route"] == null)
+    {
+      throw Exception("Train or route element is null in json of get journey data in Repo");
     }
 
 
-    if ((trainData["metadata"] as Map<String, dynamic>)["hasLiveData"]) {
-      Map<String, dynamic> liveData = trainData["liveData"];
-      Map<String, dynamic> liveLocation = liveData["currentLocation"];
+    //Train object from train
+    train = TrainObject.fromJson(trainStaticLiveData["train"]);
 
-      //Update Train Details with live details
-      train.updateLiveDetails(liveData, liveLocation);
+    //Station object list from route
+    stations = (trainStaticLiveData["route"] as List<dynamic>)
+        .map((stationObject) => StationObject.fromJson(stationObject))
+        .toList();
 
-      List<dynamic> liveStations = liveData["route"];
+    //hash map to update station with live details
+    for (StationObject stationObject in stations)
+    {
+      stationCodeMap[stationObject.stationCode] = stationObject;
+    }
 
-      //Update Station Details with live details
-      _updateStationLiveDetails(liveStations, stationCodeMap);
+
+    if ((trainStaticLiveData["metadata"] as Map<String, dynamic>)["hasLiveData"])
+    {
+      Map<String, dynamic> liveData = trainStaticLiveData["liveData"];
+
+      _updateTrainLiveDetails(liveData, train);
+      _updateStationLiveDetails(liveData, stationCodeMap);
     }
 
     return Railway(train: train, station: stations);
@@ -118,23 +127,28 @@ class TrainRepo {
 
   //------------------------------------------------------------------------
 
-  Future<void> getOnlyLiveJourneyData(TrainObject train,
-      List<StationObject> stations,) async {}
+  Future<void> getOnlyLiveJourneyData(TrainObject train, List<StationObject> stations,) async
+  {
+
+  }
 
 
 //|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
+  void _updateTrainLiveDetails(Map<String, dynamic> liveData, TrainObject train)
+  {                         //wtf
+    train.updateLiveDetails(liveData);
+  }
 
-  void _updateStationLiveDetails(
-      List<dynamic> liveStations,
-      Map<String, StationObject> stationCodeMap
-      )
+  void _updateStationLiveDetails(Map<String, dynamic> liveData, Map<String, StationObject> stationCodeMap)
   {
-    for (int i = 0; i < liveStations.length; i++) {
+    if(liveData["route"] == null)return;
+    List<dynamic> liveStations = liveData["route"];
+
+    for (int i = 0; i < liveStations.length; i++)
+    {
       Map<String, dynamic> liveStation = liveStations[i];
-
       stationCodeMap[liveStation["stationCode"]]?.updateLiveStationInfo(liveStation);
-
     }
   }
 }
