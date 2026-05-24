@@ -20,6 +20,7 @@ class TrainInfoLarge extends StatefulWidget {
 
   final TrainObject train;
   final List<StationObject> stations;
+
   final VoidCallback onTapCallback;
 
   const TrainInfoLarge({
@@ -130,7 +131,7 @@ class _TrainInfoLargeState extends State<TrainInfoLarge> {
                 shrinkWrap: true,
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 children: [
-                  Center(child: TimeLine(stationObjects: widget.stations)),
+                  Center(child: TimeLine(stationObjects: widget.stations, train: widget.train)),
                 ],
               ),
             ),

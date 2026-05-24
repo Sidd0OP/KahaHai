@@ -1,4 +1,5 @@
 import 'package:app/data/model/object/StationObject.dart';
+import 'package:app/view/components/train/timeline/object/HaltStation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -6,8 +7,8 @@ import 'Dot.dart';
 
 class ThreeDots extends StatefulWidget {
 
-  final Function(StationObject) onTap;
-  final StationObject haltStation;
+  final Function(HaltStation) onTap;
+  final HaltStation haltStation;
 
   const ThreeDots({
     super.key,
@@ -38,6 +39,7 @@ class _ThreeDotsState extends State<ThreeDots> {
       child: Container(
         // color: Colors.red,
         height: 100,
+        width: 34,
         child: Transform.translate(
           offset: Offset(0, -28),
           child: Row(spacing: 5, children: [Dot(), Dot(), Dot()]),

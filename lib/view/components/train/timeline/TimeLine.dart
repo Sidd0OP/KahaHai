@@ -1,114 +1,60 @@
 import 'dart:collection';
 
 import 'package:app/data/model/object/StationObject.dart';
+import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/timeline/cards/Station.dart';
-import 'package:app/view/components/train/timeline/indicator/ThreeDots.dart';
+import 'package:app/view/components/train/timeline/TimeLineController.dart';
+import 'package:app/view/components/train/timeline/indicator/LiveDot.dart';
+import 'package:app/view/components/train/timeline/object/HaltStation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class TimeLine extends StatefulWidget {
 
   final List<StationObject> stationObjects;
+  final TrainObject train;
 
-  const TimeLine({super.key, required this.stationObjects});
+
+  const TimeLine({super.key, required this.stationObjects, required this.train});
 
   @override
   State<TimeLine> createState() => _TimeLineState();
 }
 
 class _TimeLineState extends State<TimeLine> {
-  List<Widget> FINAL_TIMELINE_STATION_WIDGETS = [];
 
-  List<StationObject> haltStationObjectList = [];
+  final TimeLineController _timeLineController = TimeLineController();
+  List<Widget> drawList = [];
 
-  //all skip stations and three dots after current halt station
-  Map<StationObject, List<StationObject>> skipStationsAfterHaltMap = {};
-  Map<StationObject, Widget> threeDotsForHaltStationMap = {};
+  double liveTrainMarkerPosition = 90;
 
-  //all enabled thee dots corresponding to the halt station
-  HashSet<StationObject> enabledSet = HashSet();
 
-  void fillTimeLineStationWidget() {
-    for (StationObject halt in haltStationObjectList)
-    {
-
-      FINAL_TIMELINE_STATION_WIDGETS.add(Station(stationObject: halt));
-
-      if (enabledSet.contains(halt))
-      {
-        List<StationObject> skipStations = skipStationsAfterHaltMap[halt]!;
-        for(StationObject skip in skipStations)
-        {
-          FINAL_TIMELINE_STATION_WIDGETS.add(Station(stationObject: skip));
-        }
-
-      }else{
-
-        if(threeDotsForHaltStationMap.containsKey(halt))
-        {
-          FINAL_TIMELINE_STATION_WIDGETS.add(threeDotsForHaltStationMap[halt]!);
-        }
-
-      }
-    }
+  void onThreeDotTap(HaltStation haltStation)
+  {
+    // print("Station Tapped ${haltStation.haltStation.stationObject.stationName}");
+    haltStation.isExpanded = true;
+    setState(() {
+      _timeLineController.updateDrawList(drawList);
+    });
   }
 
-  void onThreeDotTap(StationObject haltStation) {
 
-    print("onThreeDotTap");
-
-    if (enabledSet.contains(haltStation))
-    {
-      enabledSet.remove(haltStation);
-    } else {
-      enabledSet.add(haltStation);
-    }
-
+  void onStationTap(HaltStation haltStation)
+  {
+    // print("Station Tapped ${haltStation.haltStation.stationObject.stationName}");
+    haltStation.isExpanded = false;
     setState(() {
-      //i forgor tis and i cry
-      FINAL_TIMELINE_STATION_WIDGETS.clear();
-      fillTimeLineStationWidget();
+      _timeLineController.updateDrawList(drawList);
     });
   }
 
   @override
   void initState() {
     super.initState();
+    _timeLineController.createHaltStationArray(widget.stationObjects, onThreeDotTap , onStationTap);
+    _timeLineController.updateDrawList(drawList);
 
-    StationObject currModel;
-    StationObject? currHaltStation;
-    bool threeDotsAssignedForCurrentHaltStation = false;
-
-    for (int i = 0; i < widget.stationObjects.length; i++)
-    {
-      currModel = widget.stationObjects[i];
-
-      //station type is halt
-      if (currModel.isHalt == 1) {
-        threeDotsAssignedForCurrentHaltStation = false;
-        currHaltStation = currModel;
-
-        haltStationObjectList.add(currModel);
-        skipStationsAfterHaltMap[currModel] = [];
-      } else {
-
-        //three dots will be assigned to those halt stations that have skip stations after them
-        if (!threeDotsAssignedForCurrentHaltStation) {
-          threeDotsForHaltStationMap[currHaltStation!] = ThreeDots(
-            onTap: onThreeDotTap,
-            haltStation: currHaltStation,
-          );
-          threeDotsAssignedForCurrentHaltStation = true;
-        }
-
-        skipStationsAfterHaltMap[currHaltStation]?.add(currModel);
-      }
-    }
-
-    fillTimeLineStationWidget();
-
-
+    liveTrainMarkerPosition = _timeLineController.updatePositionOfLiveTrainMarker("BINA");
   }
 
   @override
@@ -122,8 +68,8 @@ class _TimeLineState extends State<TimeLine> {
           //timeline
           Positioned(
             top: 73.8,
-            left: 68,
-            right: 68,
+            left: 93,
+            right: 93,
             child: Container(
               height: 12,
               decoration: BoxDecoration(
@@ -134,7 +80,15 @@ class _TimeLineState extends State<TimeLine> {
           ),
 
           //stations
-          Row(spacing: 20, children: FINAL_TIMELINE_STATION_WIDGETS),
+          Row(spacing: 20, children: drawList),
+
+          //Live Train Marker
+          Positioned(
+            top: 72,
+            left: liveTrainMarkerPosition,
+            child: LiveDot(),
+          ),
+
         ],
       ),
     );
