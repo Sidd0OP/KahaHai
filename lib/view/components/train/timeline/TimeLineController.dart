@@ -1,25 +1,23 @@
 import 'package:app/data/model/object/StationObject.dart';
 import 'package:app/view/components/train/timeline/cards/Station.dart';
-import 'package:app/view/components/train/timeline/object/HaltStation.dart';
+import 'package:app/view/components/train/timeline/object/ParentStation.dart';
 import 'package:flutter/cupertino.dart';
 
 class TimeLineController {
 
 
-  List<HaltStation> haltStationList = [];
+  List<ParentStation> ParentStationList = [];
   Map<String, Station> stationMap = {};
 
+  final double GAP_BETWEEN_STATIONS_WITH_STOPS = 274;
+  final double GAP_BETWEEN_STATIONS_WITH_NO_STOPS = 120;
+  final double GAP_AFTER_THREE_DOTS = 54;
 
-
-  final int GAP_BETWEEN_STATIONS_WITH_STOPS = 274;
-  final int GAP_BETWEEN_STATIONS_WITH_NO_STOPS = 120;
-  final int GAP_AFTER_THREE_DOTS = 54;
-
-  int distanceFromStart = 90;
+  double distanceFromStart = 90;
 
 
 
-  void createHaltStationArray(List<StationObject> stationObjects, void Function(HaltStation) onThreeDotTap , void Function(HaltStation) onStationTap)
+  void createHaltStationArray(List<StationObject> stationObjects, void Function(ParentStation) onThreeDotTap , void Function(ParentStation) onStationTap)
   {
 
     for(int i = 0; i < stationObjects.length; i++)
@@ -28,14 +26,14 @@ class TimeLineController {
 
       if(currStation.isHalt == 1)
       {
-        HaltStation haltStation = HaltStation();
+        ParentStation parentStation = ParentStation();
 
-        haltStationList.add(haltStation);
-        haltStation.createHaltStationWidget(currStation, onThreeDotTap, onStationTap);
+        ParentStationList.add(parentStation);
+        parentStation.createHaltStationWidget(stationMap, currStation, onThreeDotTap, onStationTap);
 
       }else{
-        HaltStation lastHaltStation = haltStationList.last;
-        lastHaltStation.createSkipStationWidget(currStation);
+        ParentStation lastParentStation = ParentStationList.last;
+        lastParentStation.createSkipStationWidget(stationMap, currStation);
       }
 
     }
@@ -49,17 +47,17 @@ class TimeLineController {
     //forgot it again, i should quit here (Android studio suggested "here")
     drawList.clear();
 
-    for(HaltStation haltStation in haltStationList)
+    for(ParentStation parentStation in ParentStationList)
     {
-      drawList.add(haltStation.haltStation);
+      drawList.add(parentStation.haltStation);
 
-      if(haltStation.hasIntermediateStations)
+      if(parentStation.hasIntermediateStations)
       {
-        if(haltStation.isExpanded)
+        if(parentStation.isExpanded)
         {
-          drawList.insertAll(drawList.length, haltStation.skipStationList);
+          drawList.insertAll(drawList.length, parentStation.skipStationList);
         }else{
-          drawList.add(haltStation.threeDots!);
+          drawList.add(parentStation.threeDots!);
         }
 
       }
@@ -72,18 +70,18 @@ class TimeLineController {
 
   void calculateDistanceFromStart()
   {
-    for(int i = 0; i < haltStationList.length; i++)
+    for(int i = 0; i < ParentStationList.length; i++)
     {
-      HaltStation haltStation = haltStationList[i];
-      haltStation.distanceFromStart = distanceFromStart;
+      ParentStation parentStation = ParentStationList[i];
+      parentStation.distanceFromStart = distanceFromStart;
 
-      if(haltStation.hasIntermediateStations)
+      if(parentStation.hasIntermediateStations)
       {
-        haltStation.expandedDistanceFromStart = (haltStation.skipStationList.length + 1) * GAP_BETWEEN_STATIONS_WITH_NO_STOPS;
+        parentStation.expandedDistanceFromStart = (parentStation.skipStationList.length + 1) * GAP_BETWEEN_STATIONS_WITH_NO_STOPS;
 
-        if(haltStation.isExpanded)
+        if(parentStation.isExpanded)
         {
-          distanceFromStart += haltStation.expandedDistanceFromStart;
+          distanceFromStart += parentStation.expandedDistanceFromStart;
         }else{
           distanceFromStart += GAP_BETWEEN_STATIONS_WITH_STOPS;
         }
@@ -98,16 +96,16 @@ class TimeLineController {
   double updatePositionOfLiveTrainMarker(String currentStationAtCode)
   {
     //if is a halt station give the distance to halt station
+    if(stationMap.containsKey(currentStationAtCode))
+    {
+      Station currentStationAt = stationMap[currentStationAtCode]!;
+      ParentStation parent = currentStationAt.parentStation;
 
-    //if is a intermediate station give the distance of intermediate station if expanded
-    //else give the relative in between distance
+      return parent.getDistanceTillStation(currentStationAt);
+    }
 
-
-    //else return 90.0
-    return 90.0;
+    //else return current distance
+    return distanceFromStart;
   }
-
-
-
 
 }

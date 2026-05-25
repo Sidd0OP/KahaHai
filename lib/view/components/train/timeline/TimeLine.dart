@@ -5,7 +5,7 @@ import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
 import 'package:app/view/components/train/timeline/TimeLineController.dart';
 import 'package:app/view/components/train/timeline/indicator/LiveDot.dart';
-import 'package:app/view/components/train/timeline/object/HaltStation.dart';
+import 'package:app/view/components/train/timeline/object/ParentStation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -29,7 +29,7 @@ class _TimeLineState extends State<TimeLine> {
   double liveTrainMarkerPosition = 90;
 
 
-  void onThreeDotTap(HaltStation haltStation)
+  void onThreeDotTap(ParentStation haltStation)
   {
     // print("Station Tapped ${haltStation.haltStation.stationObject.stationName}");
     haltStation.isExpanded = true;
@@ -39,7 +39,7 @@ class _TimeLineState extends State<TimeLine> {
   }
 
 
-  void onStationTap(HaltStation haltStation)
+  void onStationTap(ParentStation haltStation)
   {
     // print("Station Tapped ${haltStation.haltStation.stationObject.stationName}");
     haltStation.isExpanded = false;
@@ -55,6 +55,7 @@ class _TimeLineState extends State<TimeLine> {
     _timeLineController.updateDrawList(drawList);
 
     liveTrainMarkerPosition = _timeLineController.updatePositionOfLiveTrainMarker("BINA");
+    print("Live Marker Pos ${liveTrainMarkerPosition}");
   }
 
   @override

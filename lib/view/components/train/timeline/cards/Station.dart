@@ -2,19 +2,20 @@ import 'package:app/data/model/object/StationObject.dart';
 import 'package:app/view/components/train/timeline/cards/Timing.dart';
 import 'package:app/view/components/train/timeline/cards/Name.dart';
 import 'package:app/view/components/train/timeline/indicator/Dot.dart';
-import 'package:app/view/components/train/timeline/object/HaltStation.dart';
+import 'package:app/view/components/train/timeline/object/ParentStation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class Station extends StatelessWidget {
   final StationObject stationObject;
-  final HaltStation haltStation;
-  final Function(HaltStation) onTap;
+  final ParentStation parentStation;
+
+  final Function(ParentStation) onTap;
 
   const Station({
     super.key,
     required this.stationObject,
-    required this.haltStation,
+    required this.parentStation,
     required this.onTap,
   });
 
@@ -22,7 +23,7 @@ class Station extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: (){
-        onTap(haltStation);
+        onTap(parentStation);
       },
       child: Container(
         // color: Colors.green,
