@@ -87,7 +87,7 @@ class _MapState extends State<Map> {
         updateMarkersFromZoom(zoom);
         // print(zoom);
       },
-      markers: markers,
+      // markers: markers,
 
     );
   }

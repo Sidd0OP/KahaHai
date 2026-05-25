@@ -10,7 +10,7 @@ class TimeLineController {
   Map<String, Station> stationMap = {};
 
   final double GAP_BETWEEN_STATIONS_WITH_STOPS = 274;
-  final double GAP_BETWEEN_STATIONS_WITH_NO_STOPS = 120;
+  final double GAP_BETWEEN_STATIONS_WITH_NO_STOPS = 220;
   final double GAP_AFTER_THREE_DOTS = 54;
 
   double distanceFromStart = 90;
@@ -70,6 +70,8 @@ class TimeLineController {
 
   void calculateDistanceFromStart()
   {
+    distanceFromStart = 90;
+
     for(int i = 0; i < ParentStationList.length; i++)
     {
       ParentStation parentStation = ParentStationList[i];

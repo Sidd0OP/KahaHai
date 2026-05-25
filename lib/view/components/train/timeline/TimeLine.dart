@@ -35,6 +35,7 @@ class _TimeLineState extends State<TimeLine> {
     haltStation.isExpanded = true;
     setState(() {
       _timeLineController.updateDrawList(drawList);
+      liveTrainMarkerPosition = _timeLineController.updatePositionOfLiveTrainMarker("BINA");
     });
   }
 
@@ -45,6 +46,7 @@ class _TimeLineState extends State<TimeLine> {
     haltStation.isExpanded = false;
     setState(() {
       _timeLineController.updateDrawList(drawList);
+      liveTrainMarkerPosition = _timeLineController.updatePositionOfLiveTrainMarker("BINA");
     });
   }
 
