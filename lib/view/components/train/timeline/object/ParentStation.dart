@@ -60,11 +60,11 @@ class ParentStation {
 
       if(isExpanded)
       {
-          return distanceFromStart + ((index + 2) * GAP_BETWEEN_STATIONS);
+          return distanceFromStart + ((index + 1) * GAP_BETWEEN_STATIONS);
       }
 
-      // return distanceFromStart + (nonExpandedGapForEachStation * (index + 1));
-      return distanceFromStart;
+      return distanceFromStart + (nonExpandedGapForEachStation * (index + 1));
+      // return distanceFromStart;
     }
 
 

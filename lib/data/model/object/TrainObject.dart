@@ -15,8 +15,10 @@ class TrainObject {
   //live details
   String? journeyDate;
   double? currentDistanceKm = 0;
+  String stationCode;
   double? currentLat = 0;
   double? currentLng = 0;
+  double? distanceFromLastStationKm = 0;
 
 
   TrainObject({
@@ -30,9 +32,10 @@ class TrainObject {
     required this.travelTimeMinutes,
     required this.totalHalts,
     required this.distanceKm,
-  });
+  }): stationCode = sourceStationCode;
 
   factory TrainObject.fromJson(Map<String, dynamic> json) {
+
     return TrainObject(
 
       trainNumber: json["trainNumber"] ?? "",
@@ -56,8 +59,12 @@ class TrainObject {
     if(liveData["currentLocation"] == null)return;
     Map<String , dynamic> liveLocation = liveData["currentLocation"];
 
+    stationCode = liveLocation["stationCode"] ?? stationCode;
     currentLat = liveLocation["latitude"]?.toDouble();
     currentLng = liveLocation["longitude"]?.toDouble();
     currentDistanceKm = liveLocation["distanceFromOriginKm"]?.toDouble();
+    distanceFromLastStationKm = liveLocation["distanceFromLastStationKm"]?.toDouble();
+
+    print("new data Station Code: ${stationCode} Lat: ${currentLat} Lng: ${currentLng} Distance: ${currentDistanceKm}");
   }
 }

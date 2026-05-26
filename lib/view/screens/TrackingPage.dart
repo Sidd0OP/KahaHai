@@ -34,6 +34,9 @@ class _TrackingPageState extends State<TrackingPage> {
     super.initState();
   }
 
+
+  //used to load data which has been passed from the previous screen
+  //here the train object and list of station objects are passed
   @override
   void didChangeDependencies()
   {
@@ -81,6 +84,7 @@ class _TrackingPageState extends State<TrackingPage> {
                   train: train,
                   stations: stations,
                   onTapCallback: onTapCallback,
+                  onCancelCallback: onCancelCallback,
                 ),
               ],
             ),

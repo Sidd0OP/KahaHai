@@ -8,7 +8,7 @@ import 'package:app/data/services/TrainService.dart';
 class TrainRepo {
 
   //to update live station details
-  Map<String, StationObject> stationCodeMap = {};
+  static Map<String, StationObject> stationCodeMap = {};
 
 
   /*
@@ -21,7 +21,7 @@ class TrainRepo {
   */
 
 
-  Future<List<TrainMarker>> getAllTrainPositions() async
+  static Future<List<TrainMarker>> getAllTrainPositions() async
   {
     Map<String, dynamic> jsonObject= {};
 
@@ -67,7 +67,7 @@ class TrainRepo {
 
      */
 
-  Future<Railway> getJourneyData(String trainNumber, String date) async {
+  static Future<Railway> getJourneyData(String trainNumber, String date) async {
 
     Map<String, dynamic> jsonObject = {};
     Map<String, dynamic> trainStaticLiveData = {};
@@ -127,20 +127,44 @@ class TrainRepo {
 
   //------------------------------------------------------------------------
 
-  Future<void> getOnlyLiveJourneyData(TrainObject train, List<StationObject> stations,) async
+  static Future<void> updateLiveJourneyData(TrainObject train, List<StationObject> stations,) async
   {
+    Map<String, dynamic> jsonObject= {};
+
+    try{
+      jsonObject = await TrainService().getTrainData("live",train.trainNumber,train.journeyDate!);
+    }catch(e){
+      throw Exception("Api call failed to get journey data in train Service");
+    }
+
+    if (jsonObject["success"] != null && jsonObject["success"] != true)
+    {
+      throw Exception("Failed to parse json of Get All train Positions in Repo");
+    }
+
+    if(jsonObject["data"] == null)
+    {
+      throw Exception("Data element is null in json of Get All train Positions in Repo");
+    }
+
+    Map<String , dynamic> trainStationLiveData = {};
+    trainStationLiveData = jsonObject["data"];
+
+    _updateTrainLiveDetails(trainStationLiveData, train);
+    _updateStationLiveDetails(trainStationLiveData, stationCodeMap);
+
 
   }
 
 
 //|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
-  void _updateTrainLiveDetails(Map<String, dynamic> liveData, TrainObject train)
+  static void _updateTrainLiveDetails(Map<String, dynamic> liveData, TrainObject train)
   {                         //wtf
     train.updateLiveDetails(liveData);
   }
 
-  void _updateStationLiveDetails(Map<String, dynamic> liveData, Map<String, StationObject> stationCodeMap)
+  static void _updateStationLiveDetails(Map<String, dynamic> liveData, Map<String, StationObject> stationCodeMap)
   {
     if(liveData["route"] == null)return;
     List<dynamic> liveStations = liveData["route"];

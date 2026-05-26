@@ -20,7 +20,7 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
-  final TrainRepo _repo = TrainRepo();
+  // final TrainRepo _repo = TrainRepo();
   bool loading = false;
 
   void onSearchSubmit(String trainData, DateTime selectedDate) {
@@ -37,7 +37,7 @@ class _SearchPageState extends State<SearchPage> {
   void loadJourneyInfo(String trainData, String date) async {
     loading = true;
     print("Loading finished");
-    Railway journey = await _repo.getJourneyData(trainData, date);
+    Railway journey = await TrainRepo.getJourneyData(trainData, date);
 
     TrainObject train = journey.train;
     List<StationObject> stations = journey.station;

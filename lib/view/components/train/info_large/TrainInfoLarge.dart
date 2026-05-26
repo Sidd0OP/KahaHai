@@ -2,6 +2,7 @@ import 'dart:ffi';
 
 import 'package:app/data/model/object/StationObject.dart';
 import 'package:app/data/model/object/TrainObject.dart';
+import 'package:app/data/respository/TrainRepo.dart';
 import 'package:app/view/AppTheme.dart';
 
 import 'package:app/view/components/train/timeline/TimeLine.dart';
@@ -22,12 +23,14 @@ class TrainInfoLarge extends StatefulWidget {
   final List<StationObject> stations;
 
   final VoidCallback onTapCallback;
+  final VoidCallback onCancelCallback;
 
   const TrainInfoLarge({
     super.key,
     required this.train,
     required this.stations,
-    required this.onTapCallback
+    required this.onTapCallback,
+    required this.onCancelCallback,
   });
 
   @override
@@ -36,15 +39,27 @@ class TrainInfoLarge extends StatefulWidget {
 
 class _TrainInfoLargeState extends State<TrainInfoLarge> {
 
-  @override
-  void initState() {
-    super.initState();
-  }
+
+  // final TrainRepo _trainRepo = TrainRepo();
 
   //required for refresh icon animation
   double turns = 0;
 
   void onTicketTapCallback() => widget.onTapCallback();
+
+
+  Future<void> refreshTrainInfo() async
+  {
+    await TrainRepo.updateLiveJourneyData(widget.train, widget.stations);
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -94,12 +109,15 @@ class _TrainInfoLargeState extends State<TrainInfoLarge> {
 
                       Spacer(),
 
+                      //refresh button
                       IconButton(
-                        onPressed: () {
+                        onPressed: () async {
                           //create refresh mechanism, update live data
-                          setState(() {
+                          await refreshTrainInfo();
+                          setState(()  {
                             turns += 1;
                           });
+
 
                         },
                         icon: AnimatedRotation(
@@ -123,7 +141,6 @@ class _TrainInfoLargeState extends State<TrainInfoLarge> {
             ),
 
             //time line
-            //Give Data from Route Dao
             SizedBox(
               height: 240,
               child: ListView(

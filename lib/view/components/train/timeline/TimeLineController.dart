@@ -6,7 +6,7 @@ import 'package:flutter/cupertino.dart';
 class TimeLineController {
 
 
-  List<ParentStation> ParentStationList = [];
+  List<ParentStation> parentStationList = [];
   Map<String, Station> stationMap = {};
 
   final double GAP_BETWEEN_STATIONS_WITH_STOPS = 274;
@@ -19,6 +19,8 @@ class TimeLineController {
 
   void createHaltStationArray(List<StationObject> stationObjects, void Function(ParentStation) onThreeDotTap , void Function(ParentStation) onStationTap)
   {
+    parentStationList.clear();
+    stationMap.clear();
 
     for(int i = 0; i < stationObjects.length; i++)
     {
@@ -28,11 +30,14 @@ class TimeLineController {
       {
         ParentStation parentStation = ParentStation();
 
-        ParentStationList.add(parentStation);
+        parentStationList.add(parentStation);
         parentStation.createHaltStationWidget(stationMap, currStation, onThreeDotTap, onStationTap);
 
       }else{
-        ParentStation lastParentStation = ParentStationList.last;
+        //safety
+        if(parentStationList.isEmpty)continue;
+
+        ParentStation lastParentStation = parentStationList.last;
         lastParentStation.createSkipStationWidget(stationMap, currStation);
       }
 
@@ -47,7 +52,7 @@ class TimeLineController {
     //forgot it again, i should quit here (Android studio suggested "here")
     drawList.clear();
 
-    for(ParentStation parentStation in ParentStationList)
+    for(ParentStation parentStation in parentStationList)
     {
       drawList.add(parentStation.haltStation);
 
@@ -72,9 +77,9 @@ class TimeLineController {
   {
     distanceFromStart = 90;
 
-    for(int i = 0; i < ParentStationList.length; i++)
+    for(int i = 0; i < parentStationList.length; i++)
     {
-      ParentStation parentStation = ParentStationList[i];
+      ParentStation parentStation = parentStationList[i];
       parentStation.distanceFromStart = distanceFromStart;
 
       if(parentStation.hasIntermediateStations)

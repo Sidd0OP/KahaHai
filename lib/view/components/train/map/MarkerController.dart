@@ -9,7 +9,7 @@ class MarkerController {
 
   int zoomState = 0;
 
-  final TrainRepo _repo = TrainRepo();
+  // final TrainRepo _repo = TrainRepo();
   final StationRepo _stationRepo = StationRepo();
 
   List<TrainMarker> allTrainPositionData = [];
@@ -32,7 +32,7 @@ class MarkerController {
 
 
   Future<void> initMarkers() async {
-    allTrainPositionData = await _repo.getAllTrainPositions();
+    allTrainPositionData = await TrainRepo.getAllTrainPositions();
 
     for (int i = 0; i < allTrainPositionData.length; i++) {
       var model = allTrainPositionData[i];
