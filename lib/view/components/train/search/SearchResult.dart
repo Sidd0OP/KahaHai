@@ -4,82 +4,116 @@ import 'package:flutter_svg/svg.dart';
 import 'package:smooth_corner/smooth_corner.dart';
 
 class SearchResult extends StatelessWidget {
-  const SearchResult({super.key});
+  final String trainName;
+  final String trainNumber;
+  final String sourceStation;
+  final  String destinationStation;
+
+  const SearchResult({
+    super.key,
+    required this.trainName,
+    required this.trainNumber,
+    required this.sourceStation,
+    required this.destinationStation,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
-      height: 92,
+      padding: EdgeInsets.fromLTRB(16, 12, 16, 12),
+      // height: 92,
       decoration: ShapeDecoration(
-        color: context.secondary,
+        color: context.primary,
         shape: SmoothRectangleBorder(
           borderRadius: BorderRadius.circular(28),
           smoothness: 0.8,
+          side: BorderSide(width: 1, color: context.onSurface.withAlpha(25)),
         ),
       ),
 
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
-        spacing: 10,
+        spacing: 16,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 14),
-            child: Text(
-              "New Delhi Bhopal Shatabdi Express",
-              style: context.titleMedium?.copyWith(fontSize: 12, fontWeight: FontWeight.w500),
-            ),
-          ),
-
-          Container(
-            height: 36,
-            padding: EdgeInsets.fromLTRB(16, 3, 4, 3),
-            decoration: ShapeDecoration(
-              color: context.tertiary,
-              shape: SmoothRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
-                smoothness: 0.8,
-              ),
-            ),
-
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 16,
-                  children: [
-                    Text("NDLS", style: context.titleMedium),
-                    Opacity(
-                      opacity: 0.5,
-                      child: SvgPicture.asset(
-                        "assets/svg/dashed_arrow.svg",
-                        height: 10,
-                      ),
-                    ),
-                    Text("RKMP", style: context.titleMedium),
-                  ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Container(
+                height: 32,
+                alignment: Alignment.center,
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                decoration: ShapeDecoration(
+                  color: context.tertiary,
+                  shape: SmoothRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    smoothness: 0.8,
+                  ),
                 ),
+                child: Text(trainNumber, style: context.titleMedium),
+              ),
 
-                Container(
-                  height: 28,
-                  alignment: Alignment.center,
-                  padding: EdgeInsets.symmetric(horizontal: 16),
-                  // padding: EdgeInsets.fromLTRB(16, 2, 16, 2),
-                  decoration: ShapeDecoration(
-                    color: context.primary,
-                    shape: SmoothRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      smoothness: 0.8,
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+
+                  child: Text(
+                    trainName,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+
+                    style: context.titleMedium?.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
-                  child: Text("12001", style: context.titleMedium),
                 ),
-              ],
-            ),
+              ),
+            ],
+          ),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisSize: MainAxisSize.max,
+            spacing: 8,
+            children: [
+              Container(
+                height: 28,
+                alignment: Alignment.center,
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                decoration: ShapeDecoration(
+                  color: context.secondary,
+                  shape: SmoothRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    smoothness: 0.8,
+                  ),
+                ),
+                child: Text(sourceStation, style: context.titleMedium),
+              ),
+
+              SvgPicture.asset(
+                "assets/svg/arrow.svg",
+                height: 16,
+                colorFilter: ColorFilter.mode(
+                  context.onSurface,
+                  BlendMode.srcIn,
+                ),
+              ),
+
+              Container(
+                height: 28,
+                alignment: Alignment.center,
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                decoration: ShapeDecoration(
+                  color: context.secondary,
+                  shape: SmoothRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    smoothness: 0.8,
+                  ),
+                ),
+                child: Text(destinationStation, style: context.titleMedium),
+              ),
+            ],
           ),
         ],
       ),

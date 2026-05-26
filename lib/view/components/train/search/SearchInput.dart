@@ -60,10 +60,8 @@ class _SearchInputState extends State<SearchInput>
       {
         selectedDate = pickedDate;
 
-        String day = selectedDate.day.toString().padLeft(2, '0');
-        String month = selectedDate.month.toString().padLeft(2, '0');
-
-        date = "$day/$month/${selectedDate.year}";
+        String day = selectedDate.day.toString();
+        date = "$day ${monthNamesShort[selectedDate.month - 1]}";
       }
     });
   }
@@ -105,9 +103,9 @@ class _SearchInputState extends State<SearchInput>
 
               decoration: InputDecoration(
                 isDense: true,
-                hintText: "Enter Train Name/No",
+                hintText: "Enter Train Name or No",
                 hintStyle: context.titleMedium?.copyWith(
-                  color: context.onSurface.withValues(alpha: 0.64),
+                  color: context.onSurface.withValues(alpha: 0.40),
                 ),
                 border: InputBorder.none,
               ),
@@ -127,7 +125,7 @@ class _SearchInputState extends State<SearchInput>
               _selectDate();
             },
             child: Container(
-              width: 100,
+              width: 120,
               height: 36,
               alignment: Alignment.center,
               decoration: ShapeDecoration(
@@ -137,7 +135,7 @@ class _SearchInputState extends State<SearchInput>
                   smoothness: 0.6,
                 ),
               ),
-              child: Text(date, style: context.titleMedium,),
+              child: Text(date, style: context.labelMedium?.copyWith(fontWeight: FontWeight.w800),),
             ),
           )
         ],
