@@ -1,14 +1,18 @@
 import 'dart:collection';
 import 'dart:convert';
 
+import 'package:app/data/database/DbLoader.dart';
 import 'package:app/data/model/marker/StationMarker.dart';
 import 'package:flutter/services.dart';
+import 'package:sqflite/sqflite.dart';
 
 class StationRepo {
 
 
-  final Map<String , StationMarker> stationMarkerMap = {};
+  late final Database db;
   bool loadedStations =  false;
+
+  final Map<String , StationMarker> stationMarkerMap = {};
 
   //noice finally java
   StationRepo() {
@@ -42,5 +46,8 @@ class StationRepo {
     if(!loadedStations)return null;
     return stationMarkerMap[stationCode];
   }
+
+
+
 
 }
