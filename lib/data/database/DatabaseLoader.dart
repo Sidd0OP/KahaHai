@@ -4,24 +4,26 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
-class DbLoader {
-  static Database? _database;
+class DatabaseLoader {
 
-  Future<Database> _loadDatabase() async
+  static late Database trainDatabase;
+
+  static Future<void> loadDatabase() async
   {
     //android file path for db storage
     String dbPath = await getDatabasesPath();
     //will find my db
-    String path = join(dbPath, "train_v1.db");
+    String path = join(dbPath, "train_db_final.db");
 
     bool exists = await databaseExists(path);
 
     //save db from assets on device
-    if (!exists) {
+    if (!exists)
+    {
       await Directory(dirname(path)).create(recursive: true);
 
       // Load DB from assets
-      ByteData data = await rootBundle.load("assets/db/app.db");
+      ByteData data = await rootBundle.load("assets/db/train_db_final.db");
 
       List<int> bytes = data.buffer.asUint8List(
         data.offsetInBytes,
@@ -31,19 +33,7 @@ class DbLoader {
       await File(path).writeAsBytes(bytes, flush: true);
     }
 
-    return await openDatabase(path);
+    trainDatabase = await openDatabase(path);
   }
 
-
-  Future<Database> get database async
-  {
-    if (_database != null)
-    {
-      return _database!;
-    }
-
-    _database = await _loadDatabase();
-
-    return _database!;
-  }
 }

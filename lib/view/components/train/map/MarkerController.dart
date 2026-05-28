@@ -10,7 +10,7 @@ class MarkerController {
   int zoomState = 0;
 
   // final TrainRepo _repo = TrainRepo();
-  final StationRepo _stationRepo = StationRepo();
+  late StationRepo stationRepo = StationRepo();
 
   List<TrainMarker> allTrainPositionData = [];
 
@@ -32,6 +32,7 @@ class MarkerController {
 
 
   Future<void> initMarkers() async {
+
     allTrainPositionData = await TrainRepo.getAllTrainPositions();
 
     for (int i = 0; i < allTrainPositionData.length; i++) {
@@ -58,11 +59,11 @@ class MarkerController {
   }
 
 
-  Set<AdvancedMarker> getSourceDestinationMarkers(Set<AdvancedMarker> sourceDestinationMarkers, String sourceCode, String destinationCode,)
-  {
+  Future<Set<AdvancedMarker>> getSourceDestinationMarkers(Set<AdvancedMarker> sourceDestinationMarkers, String sourceCode, String destinationCode,)
+  async {
 
-    StationMarker? sourceMarker = _stationRepo.getStationMarkerFromStationCode(sourceCode);
-    StationMarker? destinationMarker = _stationRepo.getStationMarkerFromStationCode(destinationCode);
+    StationMarker? sourceMarker = await stationRepo.getStationMarker(sourceCode);
+    StationMarker? destinationMarker = await stationRepo.getStationMarker(destinationCode);
 
     if (sourceMarker != null && destinationMarker != null) {
       sourceDestinationMarkers.add(

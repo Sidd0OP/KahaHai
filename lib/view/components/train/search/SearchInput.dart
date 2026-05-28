@@ -25,10 +25,12 @@ class _SearchInputState extends State<SearchInput>
 
   bool dateSelected =  false;
 
+  String searchQuery = "";
+
   Future<void> _selectDate() async {
     final DateTime? pickedDate = await showDatePicker(
       context: context,
-      initialDate: DateTime.now(),
+      initialDate: selectedDate,
       firstDate: DateTime(2021),
       lastDate: DateTime.now(),
 
@@ -56,12 +58,23 @@ class _SearchInputState extends State<SearchInput>
     );
 
     setState(() {
-      if(pickedDate != null)
-      {
-        selectedDate = pickedDate;
+      if (pickedDate != null) {
 
-        String day = selectedDate.day.toString();
-        date = "$day ${monthNamesShort[selectedDate.month - 1]}";
+        selectedDate = pickedDate;
+        widget.onSearchSubmit(searchQuery, selectedDate);
+
+        final now = DateTime.now();
+        final isToday =
+            selectedDate.day == now.day &&
+                selectedDate.month == now.month &&
+                selectedDate.year == now.year;
+
+        if (isToday) {
+          date = "Today";
+        } else {
+          String day = selectedDate.day.toString();
+          date = "$day ${monthNamesShort[selectedDate.month - 1]}";
+        }
       }
     });
   }
@@ -110,9 +123,10 @@ class _SearchInputState extends State<SearchInput>
                 border: InputBorder.none,
               ),
 
-              onSubmitted: (String trainData)
+              onChanged: (String text)
               {
-                widget.onSearchSubmit(trainData, selectedDate);
+                searchQuery = text;
+                widget.onSearchSubmit(searchQuery, selectedDate);
               },
             ),
           ),
@@ -123,6 +137,7 @@ class _SearchInputState extends State<SearchInput>
             onTap: ()
             {
               _selectDate();
+
             },
             child: Container(
               width: 120,

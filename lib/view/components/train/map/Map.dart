@@ -47,6 +47,7 @@ class _MapState extends State<Map> {
   }
 
   void displayMarkers() async {
+
     await markerController.initMarkerIcons();
     await markerController.initMarkers();
 
@@ -54,11 +55,11 @@ class _MapState extends State<Map> {
       //all train markers
       markers = markerController.zoom_5;
       //source destination markers
-      sourceDestinationMarkers = markerController.getSourceDestinationMarkers(
-        sourceDestinationMarkers,
-        widget.train.sourceStationCode,
-        widget.train.destinationStationCode,
-      );
+      // sourceDestinationMarkers = markerController.getSourceDestinationMarkers(
+      //   sourceDestinationMarkers,
+      //   widget.train.sourceStationCode,
+      //   widget.train.destinationStationCode,
+      // );
     });
   }
 

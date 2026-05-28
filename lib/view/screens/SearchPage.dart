@@ -1,8 +1,9 @@
-
 import 'package:app/data/model/object/StationObject.dart';
 import 'package:app/data/model/object/TrainObject.dart';
+import 'package:app/data/model/object/TrainSearchObject.dart';
 import 'package:app/data/model/transport/Railway.dart';
 import 'package:app/data/respository/TrainRepo.dart';
+import 'package:app/data/respository/TrainSearchRepo.dart';
 import 'package:app/view/AppTheme.dart';
 import 'package:app/view/components/train/common/CommonContainer.dart';
 import 'package:app/view/components/train/search/SearchResult.dart';
@@ -20,24 +21,48 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
-  // final TrainRepo _repo = TrainRepo();
+
+  late TrainSearchRepo searchRepo = TrainSearchRepo();
+
+  String finalDate = "";
   bool loading = false;
 
-  void onSearchSubmit(String trainData, DateTime selectedDate) {
-    loading = true;
-    String trainNumber = trainData;
+
+  List<SearchResult> searchWidgets = [];
+
+
+  Future<void> onSearchSubmit(String searchQuery, DateTime selectedDate) async {
+
 
     String day = selectedDate.day.toString().padLeft(2, '0');
     String month = selectedDate.month.toString().padLeft(2, '0');
 
-    String dateString = "${selectedDate.year}-$month-$day";
-    loadJourneyInfo(trainNumber, dateString);
+    finalDate = "${selectedDate.year}-$month-$day";
+    print("SELECTED DATE $finalDate");
+    List<TrainSearchObject> searchObjects = await searchRepo.getTrainSearchResult(searchQuery);
+
+    List<SearchResult> tempSearchWidgets = searchObjects.map(
+                                                          (t) => SearchResult(
+                                                              trainNumber: t.trainNumber.toString(),
+                                                              trainName: t.trainName,
+                                                              sourceStation: t.source,
+                                                              destinationStation: t.destination,
+                                                              onTap: onSearchResultTap,
+                                                            ),
+                                                          )
+                                                          .toList();
+
+    setState(() {
+      searchWidgets = tempSearchWidgets;
+    });
   }
 
-  void loadJourneyInfo(String trainData, String date) async {
+  void onSearchResultTap(String trainNumber) async
+  {
     loading = true;
-    print("Loading finished");
-    Railway journey = await TrainRepo.getJourneyData(trainData, date);
+    print("SEARCH DATE $finalDate");
+    Railway journey = await TrainRepo.getJourneyData(trainNumber, finalDate);
+    loading = false;
 
     TrainObject train = journey.train;
     List<StationObject> stations = journey.station;
@@ -46,8 +71,12 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   void goToTrackingPage(TrainObject train, List<StationObject> stations) {
-    loading = false;
     Navigator.pushNamed(context, "/TrackingPage", arguments: [train, stations]);
+  }
+
+  @override
+  void initState() {
+    super.initState();
   }
 
   @override
@@ -116,12 +145,7 @@ class _SearchPageState extends State<SearchPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       spacing: 16,
-                      children: [
-                        SearchResult(trainNumber: "12001", trainName: "New Delhi Bhopal Shatabdi Express", sourceStation: "New Delhi", destinationStation: "Rani Kamlapati"),
-                        SearchResult(trainNumber: "12301", trainName: "Howrah Rajdhani Express", sourceStation: "New Delhi", destinationStation: "Howrah"),
-                        SearchResult(trainNumber: "22501", trainName: "New Tinsukia Express", sourceStation: "SMVT Banglore", destinationStation: "New Tinsukia"),
-
-                      ],
+                      children: searchWidgets,
                     ),
                   ),
                 ],
@@ -133,5 +157,3 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 }
-
-//SearchResult(), SearchResult(), SearchResult()

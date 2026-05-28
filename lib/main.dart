@@ -1,9 +1,16 @@
+import 'package:app/data/database/DatabaseLoader.dart';
 import 'package:app/view/AppTheme.dart';
 import 'package:app/view/screens/SearchPage.dart';
 import 'package:app/view/screens/TrackingPage.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+void main() async{
+
+  //load database before app starts
+  WidgetsFlutterBinding.ensureInitialized();
+  await DatabaseLoader.loadDatabase();
+
+
   runApp(const App());
 }
 
