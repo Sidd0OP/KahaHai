@@ -1,18 +1,19 @@
 import 'dart:ffi';
 
-import 'package:app/data/model/marker/TrainMarker.dart';
 import 'package:app/data/model/object/TrainObject.dart';
-import 'package:app/data/respository/TrainRepo.dart';
 import 'package:app/view/AppTheme.dart';
-import 'package:app/view/components/train/map/MarkerController.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-// import 'package:latlong2/latlong.dart';
+
+import 'MarkerController.dart';
+
+
 
 class Map extends StatefulWidget {
-  final TrainObject train;
 
+  final TrainObject train;
   const Map({super.key, required this.train});
 
   @override
@@ -21,8 +22,9 @@ class Map extends StatefulWidget {
 
 class _MapState extends State<Map> {
 
-  Set<AdvancedMarker> markers = {};
-  Set<AdvancedMarker> sourceDestinationMarkers = {};
+  Set<Marker> markers = {};
+  Set<Marker> sourceDestinationMarkers = {};
+  Set<Polyline> sourceDestinationPolylines = {};
 
   late GoogleMapController mapController;
   late MarkerController markerController;
@@ -48,19 +50,22 @@ class _MapState extends State<Map> {
 
   void displayMarkers() async {
 
-    await markerController.initMarkerIcons();
     await markerController.initMarkers();
 
-    setState(() {
-      //all train markers
-      markers = markerController.zoom_5;
-      //source destination markers
-      // sourceDestinationMarkers = markerController.getSourceDestinationMarkers(
-      //   sourceDestinationMarkers,
-      //   widget.train.sourceStationCode,
-      //   widget.train.destinationStationCode,
-      // );
-    });
+    sourceDestinationMarkers = await markerController.getSourceDestinationMarkers(
+      widget.train.sourceStationCode,
+      widget.train.destinationStationCode,
+    );
+
+    sourceDestinationPolylines = await markerController.getSourceDestinationPolyLine(
+      widget.train.sourceStationCode,
+      widget.train.destinationStationCode,
+    );
+
+    markers = markerController.zoom_5;
+
+
+    setState((){});
   }
 
 
@@ -86,9 +91,14 @@ class _MapState extends State<Map> {
       {
         final zoom = await mapController.getZoomLevel();
         updateMarkersFromZoom(zoom);
-        // print(zoom);
+
+        //later even more optimisation idea
+        // final bounds = await mapController.getVisibleRegion();
+        // print("SW: ${bounds.southwest.latitude}, ${bounds.southwest.longitude}");
+        // print("NE: ${bounds.northeast.latitude}, ${bounds.northeast.longitude}");
       },
-      // markers: markers,
+      markers: markers,
+      polylines: sourceDestinationPolylines,
 
     );
   }

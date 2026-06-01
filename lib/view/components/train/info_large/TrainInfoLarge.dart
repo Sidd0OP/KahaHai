@@ -7,15 +7,12 @@ import 'package:app/view/AppTheme.dart';
 
 import 'package:app/view/components/train/timeline/TimeLine.dart';
 
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'Heading.dart';
 import 'Ticket.dart';
-
-
 
 class TrainInfoLarge extends StatefulWidget {
 
@@ -38,8 +35,6 @@ class TrainInfoLarge extends StatefulWidget {
 }
 
 class _TrainInfoLargeState extends State<TrainInfoLarge> {
-
-
   // final TrainRepo _trainRepo = TrainRepo();
 
   //required for refresh icon animation
@@ -47,9 +42,7 @@ class _TrainInfoLargeState extends State<TrainInfoLarge> {
 
   void onTicketTapCallback() => widget.onTapCallback();
 
-
-  Future<void> refreshTrainInfo() async
-  {
+  Future<void> refreshTrainInfo() async {
     await TrainRepo.updateLiveJourneyData(widget.train, widget.stations);
     setState(() {});
   }
@@ -58,8 +51,6 @@ class _TrainInfoLargeState extends State<TrainInfoLarge> {
   void initState() {
     super.initState();
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -73,94 +64,124 @@ class _TrainInfoLargeState extends State<TrainInfoLarge> {
     final String departure = widget.stations[0].scheduledDeparture;
     final String arrival = widget.stations.last.scheduledArrival;
 
+    double _startY = 0;
+
     return SafeArea(
       bottom: true,
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.fromLTRB(0, 20, 0, 0),
+      child: GestureDetector(
+        onVerticalDragStart: (details) {
+          _startY = details.globalPosition.dy;
+        },
+        onVerticalDragUpdate: (details) {
+          if (details.delta.dy > 0) {
+            widget.onTapCallback();
+          }
+        },
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.fromLTRB(0, 20, 0, 0),
 
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(60),
-            topRight: Radius.circular(60),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(60),
+              topRight: Radius.circular(60),
+            ),
           ),
-        ),
 
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
 
-          spacing: 14,
+            spacing: 14,
 
-          children: [
-            //header
-            // Give data from Train Dao....
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                // side widgets
-                Padding(
-                  padding: EdgeInsets.fromLTRB(40, 0, 32, 0),
-                  child: Row(
-                    children: [
-                      Text("+ 20m", style: context.titleMedium),
-
-                      Spacer(),
-
-                      //refresh button
-                      IconButton(
-                        onPressed: () async {
-                          //create refresh mechanism, update live data
-                          await refreshTrainInfo();
-                          setState(()  {
-                            turns += 1;
-                          });
-
-
-                        },
-                        icon: AnimatedRotation(
-                          turns: turns,
-                          duration: Duration(milliseconds: 420),
-                          curve: Curves.easeInOut,
-
-                          child: SvgPicture.asset(
-                            'assets/svg/refresh_icon.svg',
+            children: [
+              //header
+              // Give data from Train Dao....
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  // side widgets
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(40, 0, 32, 0),
+                    child: Row(
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            widget.onCancelCallback();
+                          },
+                          icon: SvgPicture.asset(
+                            'assets/svg/cross.svg',
                             width: 20,
                             height: 20,
+                            colorFilter: const ColorFilter.mode(
+                              Colors.black,
+                              BlendMode.srcIn,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                // absolute center
-                Heading(trainNumber: trainNumber),
-              ],
-            ),
 
-            //time line
-            SizedBox(
-              height: 240,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                shrinkWrap: true,
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                children: [
-                  Center(child: TimeLine(stationObjects: widget.stations, train: widget.train)),
+                        Spacer(),
+
+                        //refresh button
+                        IconButton(
+                          onPressed: () async {
+                            //create refresh mechanism, update live data
+                            await refreshTrainInfo();
+                            setState(() {
+                              turns += 1;
+                            });
+                          },
+                          icon: AnimatedRotation(
+                            turns: turns,
+                            duration: Duration(milliseconds: 420),
+                            curve: Curves.easeInOut,
+
+                            child: SvgPicture.asset(
+                              'assets/svg/refresh_icon.svg',
+                              width: 20,
+                              height: 20,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // absolute center
+                  Heading(trainNumber: trainNumber),
                 ],
               ),
-            ),
 
-            //bottom floater
-            Ticket(
-              train: widget.train,
-              ticketColor: context.tertiary,
-              sourceDestinationColor: context.primary,
-              onTicketTapCallback: onTicketTapCallback,
-            ),
-          ],
+              //time line
+              SizedBox(
+                height: 240,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  shrinkWrap: true,
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  children: [
+                    Center(
+                      child: TimeLine(
+                        stationObjects: widget.stations,
+                        train: widget.train,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              //bottom floater
+              Ticket(
+                departure: widget.stations[0].scheduledDeparture,
+                arrival: widget.stations.last.scheduledArrival,
+                train: widget.train,
+                ticketColor: context.tertiary,
+                sourceDestinationColor: context.primary,
+                onTicketTapCallback: onTicketTapCallback,
+              ),
+            ],
+          ),
         ),
       ),
     );

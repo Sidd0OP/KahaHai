@@ -7,7 +7,10 @@ import 'package:smooth_corner/smooth_corner.dart';
 import '../common/CommonContainer.dart';
 
 class Ticket extends StatelessWidget {
+
   final TrainObject train;
+  final String departure;
+  final String arrival;
   final Color ticketColor;
   final Color sourceDestinationColor;
   final VoidCallback onTicketTapCallback;
@@ -17,7 +20,9 @@ class Ticket extends StatelessWidget {
     required this.train,
     required this.ticketColor,
     required this.sourceDestinationColor,
-    required this.onTicketTapCallback
+    required this.onTicketTapCallback,
+    required this.departure,
+    required this.arrival,
   });
 
 
@@ -43,13 +48,13 @@ class Ticket extends StatelessWidget {
         children: [
           Text(
             location,
-            style: context.titleMedium,
+            style: context.titleMedium?.copyWith(fontWeight: FontWeight.w900),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
           Text(
             time,
-            style: context.titleSmall,
+            style: context.labelMedium,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -63,10 +68,6 @@ class Ticket extends StatelessWidget {
     String trainName = train.trainName;
     String sourceStationCode = train.sourceStationCode;
     String destinationStationCode = train.destinationStationCode;
-
-    //temporary
-    String departure = "20 Nov, 11:59pm";
-    String arrival = "20Nov, 10:00am";
 
     return GestureDetector(
       onTap: onTicketTapCallback,

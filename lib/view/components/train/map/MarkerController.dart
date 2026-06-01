@@ -3,6 +3,7 @@ import 'package:app/data/model/marker/StationMarker.dart';
 import 'package:app/data/respository/StationRepo.dart';
 import 'package:app/data/respository/TrainRepo.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class MarkerController {
@@ -14,106 +15,128 @@ class MarkerController {
 
   List<TrainMarker> allTrainPositionData = [];
 
-  Set<AdvancedMarker> zoom_5 = {};
-  Set<AdvancedMarker> zoom_10 = {};
-  Set<AdvancedMarker> zoom_15 = {};
+  Set<Marker> zoom_5 = {};
+  Set<Marker> zoom_10 = {};
+  Set<Marker> zoom_15 = {};
 
-  Set<AdvancedMarker> allMarkers = {};
+  Set<Marker> allMarkers = {};
 
-  BitmapDescriptor customIcon = BitmapDescriptor.defaultMarker;
+  static BitmapDescriptor trainIcon = BitmapDescriptor.defaultMarker;
+  static BitmapDescriptor stationIcon = BitmapDescriptor.defaultMarker;
 
-  Future<void> initMarkerIcons() async
+  static Future<void> initMarkerIcons() async
   {
-    customIcon = await BitmapDescriptor.asset(
-      const ImageConfiguration(size: Size(48, 48)),
-      "assets/png/train_marker.png",
+    trainIcon = await BitmapDescriptor.asset(
+      const ImageConfiguration(
+          size: Size(10, 23)),
+      "assets/png/live_train_marker_icon.png",
     );
   }
 
 
   Future<void> initMarkers() async {
-
     allTrainPositionData = await TrainRepo.getAllTrainPositions();
 
     for (int i = 0; i < allTrainPositionData.length; i++) {
       var model = allTrainPositionData[i];
 
-      var googleMapMarker = AdvancedMarker(
-        markerId: MarkerId(model.trainName),
-        position: LatLng(model.currentLat, model.currentLng),
-        icon: customIcon
+      var googleMapMarker = Marker(
+          markerId: MarkerId(model.trainName),
+          position: LatLng(model.currentLat, model.currentLng),
+          icon: trainIcon,
+          infoWindow: InfoWindow(
+            title: model.trainName,
+            snippet: model.trainNumber.toString(),
+          ),
+          rotation: model.angle
       );
 
       //100%
       allMarkers.add(googleMapMarker);
 
       //50%
-      if (i % 2 == 0)zoom_15.add(googleMapMarker);
+      if (i % 2 == 0) zoom_15.add(googleMapMarker);
 
       // 25%
-      if (i % 4 == 0)zoom_10.add(googleMapMarker);
+      if (i % 4 == 0) zoom_10.add(googleMapMarker);
 
       // 10%
-      if (i % 10 == 0)zoom_5.add(googleMapMarker);
+      if (i % 20 == 0) zoom_5.add(googleMapMarker);
     }
   }
 
 
-  Future<Set<AdvancedMarker>> getSourceDestinationMarkers(Set<AdvancedMarker> sourceDestinationMarkers, String sourceCode, String destinationCode,)
-  async {
-
+  Future<Set<Marker>> getSourceDestinationMarkers(String sourceCode,String destinationCode,) async
+  {
     StationMarker? sourceMarker = await stationRepo.getStationMarker(sourceCode);
     StationMarker? destinationMarker = await stationRepo.getStationMarker(destinationCode);
 
     if (sourceMarker != null && destinationMarker != null) {
-      sourceDestinationMarkers.add(
-        AdvancedMarker(
-          markerId: MarkerId(sourceMarker.stationCode),
-          position: LatLng(sourceMarker.lat, sourceMarker.lng),
-        ),
+      var source = Marker(
+        markerId: MarkerId("Source"),
+        position: LatLng(sourceMarker.lat, sourceMarker.lng),
+        icon: stationIcon,
+      );
+      var destination = Marker(
+        markerId: MarkerId("Destination"),
+        position: LatLng(destinationMarker.lat, destinationMarker.lng),
+        icon: stationIcon,
       );
 
-      sourceDestinationMarkers.add(
-        AdvancedMarker(
-          markerId: MarkerId(destinationMarker.stationCode),
-          position: LatLng(destinationMarker.lat, destinationMarker.lng),
-        ),
-      );
-
-      return sourceDestinationMarkers;
+      return {source, destination};
     }
+    return {};
+  }
 
-    //nice
+  //you are so bad at this
+  Future<Set<Polyline>> getSourceDestinationPolyLine(String sourceCode,String destinationCode,) async
+  {
+    StationMarker? sourceMarker = await stationRepo.getStationMarker(sourceCode);
+    StationMarker? destinationMarker = await stationRepo.getStationMarker(destinationCode);
+
+    if (sourceMarker != null && destinationMarker != null) {
+      return {
+        Polyline(
+          polylineId: const PolylineId('train_route'),
+          color: Colors.black.withAlpha(120),
+          points: [
+            LatLng(sourceMarker.lat, sourceMarker.lng),
+            LatLng(destinationMarker.lat, destinationMarker.lng),
+          ],
+          width: 2,
+          geodesic: false,
+        )
+      };
+    }
     return {};
   }
 
 
-  //helper functions
-  int getZoomState(double zoom) {
-    if (zoom <= 7.0) return 0;
-    if (zoom <= 8.5) return 1;
-    if (zoom <= 10.0) return 2;
-    return 3;
+
+
+//helper functions
+int getZoomState(double zoom) {
+  if (zoom <= 7.0) return 0;
+  if (zoom <= 8.5) return 1;
+  if (zoom <= 10.0) return 2;
+  return 3;
+}
+
+
+Set<Marker> getMarkersForZoom(int zoomState) {
+  switch (zoomState) {
+    case 0:
+      return zoom_5;
+    case 1:
+      return zoom_10;
+    case 2:
+      return zoom_15;
+    case 3:
+      return allMarkers;
+    default:
+      return {};
   }
-
-
-  Set<AdvancedMarker> getMarkersForZoom(int zoomState) {
-    switch (zoomState) {
-      case 0:
-        return zoom_5;
-      case 1:
-        return zoom_10;
-      case 2:
-        return zoom_15;
-      case 3:
-        return allMarkers;
-      default:
-        return {};
-    }
-  }
-
-
-
+}
 
 
 }

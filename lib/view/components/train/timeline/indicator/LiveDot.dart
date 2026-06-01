@@ -12,7 +12,7 @@ class LiveDot extends StatelessWidget{
       width: 16,
       height: 16,
       decoration: BoxDecoration(
-        color: Colors.green,
+        color: Colors.black,
         borderRadius: BorderRadius.circular(8),
       ),
     );

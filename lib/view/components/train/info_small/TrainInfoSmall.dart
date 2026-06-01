@@ -1,6 +1,6 @@
-
 import 'package:app/data/model/object/TrainObject.dart';
 import 'package:app/view/AppTheme.dart';
+import 'package:app/view/components/train/common/CommonContainer.dart';
 import 'package:app/view/components/train/info_large/Ticket.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -14,30 +14,32 @@ class TrainInfoSmall extends StatefulWidget {
   final VoidCallback onTapCallback;
   final VoidCallback onCancelCallback;
 
-  const TrainInfoSmall({super.key, required this.trainObject, required this.onTapCallback, required this.onCancelCallback});
+  const TrainInfoSmall({
+    super.key,
+    required this.trainObject,
+    required this.onTapCallback,
+    required this.onCancelCallback,
+  });
 
   @override
   State<TrainInfoSmall> createState() => _TrainInfoSmallState();
 }
 
 class _TrainInfoSmallState extends State<TrainInfoSmall> {
-
-
   void onTicketTapCallback() => widget.onTapCallback();
-
 
   Widget _progress(
     BuildContext context,
-    int distanceTravelled,
-    int totalDistance,
+    double distanceTravelled,
+    double totalDistance,
   ) {
-
     double widthPercent = (distanceTravelled / totalDistance);
     return Container(
       height: 48,
       // width: 100,
       clipBehavior: Clip.antiAlias,
       decoration: ShapeDecoration(
+        color: context.secondary,
         shape: SmoothRectangleBorder(
           borderRadius: BorderRadius.circular(24),
           smoothness: 0.6,
@@ -77,41 +79,32 @@ class _TrainInfoSmallState extends State<TrainInfoSmall> {
   Widget build(BuildContext context) {
     return SafeArea(
       bottom: true,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 12,
-        children: [
-          Padding(
-            padding: EdgeInsetsGeometry.fromLTRB(16, 0, 16, 0),
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              spacing: 8,
+      child: GestureDetector(
+        onTap: widget.onTapCallback,
+        child: Padding(
+          padding: EdgeInsetsGeometry.fromLTRB(16, 0, 16, 0),
+          child: CommonContainer(
+            color: context.primary,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              spacing: 24,
               children: [
-
-                IconButton(
-                  constraints: BoxConstraints(minWidth: 48, minHeight: 48),
-                  style: IconButton.styleFrom(
-                    backgroundColor: context.onSurface,
+                Text(
+                  widget.trainObject.trainName,
+                  style: context.headlineLarge?.copyWith(
+                    fontWeight: FontWeight.w900,
                   ),
-                  onPressed: () => widget.onCancelCallback(),
-                  icon: SvgPicture.asset(
-                    width: 16.0,
-                    height: 16.0,
-                    'assets/svg/cross.svg',
-                  ),
+                  textAlign: TextAlign.center,
                 ),
-                Expanded(child: _progress(context, 80, 200)),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 32),
+                  child: Expanded(child: _progress(context, widget.trainObject.distanceKm / 2, widget.trainObject.distanceKm)),
+                ),
               ],
             ),
           ),
-
-          Ticket(
-            train: widget.trainObject,
-            ticketColor: context.primary,
-            sourceDestinationColor: context.tertiary,
-            onTicketTapCallback: onTicketTapCallback,
-          ),
-        ],
+        ),
       ),
     );
   }

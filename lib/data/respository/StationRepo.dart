@@ -8,44 +8,34 @@ import 'package:sqflite/sqflite.dart';
 
 class StationRepo {
 
-  bool loadedStations = false;
-  final Map<String, StationMarker> stationMarkerMap = {};
 
-  //private constructor
-  StationRepo()
-  {
-
-  }
-
-
-  Future<void> _loadJson() async {
-    final jsonString = await rootBundle.loadString('assets/data/stations.json');
-
-    List<dynamic> jsonList = jsonDecode(jsonString);
-
-    StationMarker model;
-
-    for (var jsonObject in jsonList) {
-      //duct tape code
-      if (jsonObject == null) continue;
-
-      model = StationMarker.fromJson(jsonObject as Map<String, dynamic>);
-      stationMarkerMap[model.stationCode] = model;
-    }
-
-    loadedStations = true;
-  }
-
-  // it helps
   Future<StationMarker?> getStationMarker(String stationCode) async
   {
-    // Database db = DatabaseLoader.trainDatabase;
-    //
-    // final List<Map<String, Object?>> resutl = await db.rawQuery(
-    //     'select * from train_info t where t.train_name like %$searchString%'
-    // );
-    //
-    // print(resutl);
+    Database db = DatabaseLoader.trainDatabase;
+
+    final List<Map<String, Object?>> result = await db.rawQuery(
+      '''
+        SELECT *
+        FROM station_info
+        WHERE station_code = ?
+      ''',
+      [stationCode],
+    );
+
+    if(result.isEmpty)return null;
+
+    var stationMap = result[0];
+
+    print("Source Destination $stationMap");
+
+    StationMarker stationMarker = StationMarker(
+      stationCode: stationMap['station_code'] as String,
+      stationName: stationMap['station_name'] as String,
+      lat: stationMap['lat'] as double,
+      lng: stationMap['lng'] as double,
+    );
+
+    return stationMarker;
 
   }
 }
