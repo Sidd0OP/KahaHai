@@ -26,6 +26,8 @@ class _MapState extends State<Map> {
   Set<Marker> sourceDestinationMarkers = {};
   Set<Polyline> sourceDestinationPolylines = {};
 
+  late Marker liveTrainMarker;
+
   late GoogleMapController mapController;
   late MarkerController markerController;
 
@@ -34,7 +36,25 @@ class _MapState extends State<Map> {
   double cameraZoom = 5.0;
   int zoomState = 0;
 
-  void _onMapCreated(GoogleMapController controller) => mapController = controller;
+  void _onMapCreated(GoogleMapController controller)
+  {
+    mapController = controller;
+
+
+
+    controller.animateCamera(
+      CameraUpdate.newCameraPosition(
+        CameraPosition(
+          target: LatLng(
+            widget.train.currentLat!,
+            widget.train.currentLng!,
+          ),
+          zoom: 14,
+        ),
+      ),
+      duration: Duration(seconds: 4),
+    );
+  }
 
   void updateMarkersFromZoom( double cameraZoom)
   {
@@ -64,7 +84,6 @@ class _MapState extends State<Map> {
 
     markers = markerController.zoom_5;
 
-
     setState((){});
   }
 
@@ -74,6 +93,17 @@ class _MapState extends State<Map> {
   void initState()
   {
     super.initState();
+
+    liveTrainMarker = Marker(
+      markerId: MarkerId(widget.train.trainName),
+      position: LatLng(widget.train.currentLat!, widget.train.currentLng!),
+      icon: MarkerController.liveTrainIcon,
+      infoWindow: InfoWindow(
+        title: widget.train.trainName,
+        snippet: widget.train.trainNumber.toString(),
+      ),
+    );
+
     markerController = MarkerController();
     displayMarkers();
   }
@@ -97,7 +127,7 @@ class _MapState extends State<Map> {
         // print("SW: ${bounds.southwest.latitude}, ${bounds.southwest.longitude}");
         // print("NE: ${bounds.northeast.latitude}, ${bounds.northeast.longitude}");
       },
-      markers: markers,
+      markers: {...markers, liveTrainMarker},
       polylines: sourceDestinationPolylines,
 
     );

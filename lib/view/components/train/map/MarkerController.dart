@@ -22,6 +22,7 @@ class MarkerController {
   Set<Marker> allMarkers = {};
 
   static BitmapDescriptor trainIcon = BitmapDescriptor.defaultMarker;
+  static BitmapDescriptor liveTrainIcon = BitmapDescriptor.defaultMarker;
   static BitmapDescriptor stationIcon = BitmapDescriptor.defaultMarker;
 
   static Future<void> initMarkerIcons() async
@@ -30,6 +31,12 @@ class MarkerController {
       const ImageConfiguration(
           size: Size(10, 23)),
       "assets/png/live_train_marker_icon.png",
+    );
+
+    liveTrainIcon = await BitmapDescriptor.asset(
+      const ImageConfiguration(
+          size: Size(32, 32)),
+      "assets/png/tracking_marker_icon.png",
     );
   }
 
@@ -98,13 +105,14 @@ class MarkerController {
       return {
         Polyline(
           polylineId: const PolylineId('train_route'),
-          color: Colors.black.withAlpha(120),
+          color: Colors.black,
           points: [
             LatLng(sourceMarker.lat, sourceMarker.lng),
             LatLng(destinationMarker.lat, destinationMarker.lng),
           ],
-          width: 2,
+          width: 4,
           geodesic: false,
+          endCap: Cap.roundCap
         )
       };
     }
