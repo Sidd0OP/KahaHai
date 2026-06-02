@@ -12,6 +12,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../components/train/search/SearchInput.dart';
+import 'controller/SearchPageController.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -24,21 +25,21 @@ class _SearchPageState extends State<SearchPage> {
 
   late TrainSearchRepo searchRepo = TrainSearchRepo();
 
-  String finalDate = "";
+  String finalDate = "${DateTime.now().year}-${DateTime.now().month.toString().padLeft(2, '0')}-${DateTime.now().day.toString().padLeft(2, '0')}";
   bool loading = false;
 
 
   List<SearchResult> searchWidgets = [];
+  List<SearchResult> recentWidgets = [];
 
-
-  Future<void> onSearchSubmit(String searchQuery, DateTime selectedDate) async {
+  Future<void> onSearchSubmit(String searchQuery, DateTime selectedDate) async
+  {
 
 
     String day = selectedDate.day.toString().padLeft(2, '0');
     String month = selectedDate.month.toString().padLeft(2, '0');
 
     finalDate = "${selectedDate.year}-$month-$day";
-    print("SELECTED DATE $finalDate");
     List<TrainSearchObject> searchObjects = await searchRepo.getTrainSearchResult(searchQuery);
 
     List<SearchResult> tempSearchWidgets = searchObjects.map(
@@ -59,8 +60,11 @@ class _SearchPageState extends State<SearchPage> {
 
   void onSearchResultTap(String trainNumber) async
   {
+
+    print(trainNumber);
+    print(finalDate);
+
     loading = true;
-    print("SEARCH DATE $finalDate");
     Railway journey = await TrainRepo.getJourneyData(trainNumber, finalDate);
     loading = false;
 
@@ -70,13 +74,15 @@ class _SearchPageState extends State<SearchPage> {
     goToTrackingPage(train, stations);
   }
 
-  void goToTrackingPage(TrainObject train, List<StationObject> stations) {
+  void goToTrackingPage(TrainObject train, List<StationObject> stations)
+  {
     Navigator.pushNamed(context, "/TrackingPage", arguments: [train, stations]);
   }
 
   @override
   void initState() {
     super.initState();
+    recentWidgets = SearchPageController.getRecentSearchResults(onSearchResultTap);
   }
 
   @override
@@ -145,7 +151,7 @@ class _SearchPageState extends State<SearchPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       spacing: 16,
-                      children: searchWidgets,
+                      children: searchWidgets.isEmpty ? recentWidgets : searchWidgets,
                     ),
                   ),
                 ],

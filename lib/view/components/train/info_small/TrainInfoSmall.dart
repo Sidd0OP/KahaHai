@@ -99,7 +99,7 @@ class _TrainInfoSmallState extends State<TrainInfoSmall> {
                 ),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxHeight: 32),
-                  child: Expanded(child: _progress(context, widget.trainObject.distanceKm / 2, widget.trainObject.distanceKm)),
+                  child: _progress(context, widget.trainObject.distanceKm / 2, widget.trainObject.distanceKm),
                 ),
               ],
             ),
@@ -110,4 +110,4 @@ class _TrainInfoSmallState extends State<TrainInfoSmall> {
   }
 }
 
-class TrainInfoCloseNotifier extends Notification {}
+

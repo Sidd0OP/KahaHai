@@ -1,4 +1,5 @@
 import 'package:app/view/AppTheme.dart';
+import 'package:app/view/screens/controller/SearchPageController.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:smooth_corner/smooth_corner.dart';
@@ -22,7 +23,9 @@ class SearchResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
+      onTap: () async {
+        SearchPageController.addResultToCache(trainNumber, trainName, sourceStation, destinationStation);
+        await SearchPageController.saveCache();
         onTap(trainNumber);
       },
       child: Container(
@@ -98,15 +101,6 @@ class SearchResult extends StatelessWidget {
                   ),
                   child: Text("$sourceStation  ->", style: context.labelMedium),
                 ),
-
-                // SvgPicture.asset(
-                //   "assets/svg/arrow.svg",
-                //   height: 16,
-                //   colorFilter: ColorFilter.mode(
-                //     context.onSurface,
-                //     BlendMode.srcIn,
-                //   ),
-                // ),
                 Container(
                   height: 28,
                   alignment: Alignment.center,

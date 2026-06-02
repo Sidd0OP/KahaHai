@@ -3,14 +3,17 @@ import 'package:app/view/AppTheme.dart';
 import 'package:app/view/components/train/map/MarkerController.dart';
 import 'package:app/view/screens/SearchPage.dart';
 import 'package:app/view/screens/TrackingPage.dart';
+import 'package:app/view/screens/controller/SearchPageController.dart';
 import 'package:flutter/material.dart';
 
 void main() async{
 
-  //load database before app starts
+  //required idk why
   WidgetsFlutterBinding.ensureInitialized();
 
   //load search data and image assets
+  await SearchPageController.initCache();
+  await SearchPageController.loadCache();
   await DatabaseLoader.loadDatabase();
   await MarkerController.initMarkerIcons();
 

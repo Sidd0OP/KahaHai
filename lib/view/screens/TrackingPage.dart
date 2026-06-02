@@ -16,7 +16,7 @@ class TrackingPage extends StatefulWidget {
 }
 
 class _TrackingPageState extends State<TrackingPage> {
-  bool expandedState = false;
+  bool expandedState = true;
 
   late TrainObject train;
   late List<StationObject> stations;
